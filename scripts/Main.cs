@@ -258,6 +258,7 @@ public partial class Main : Node
                     else
                         InitializeDungeon();
 
+                    RockfordStatusBag.Reset();
                     UpdateHUD();
 
                     Fade(0, 1.0, () => gameState = GameState.gsPlay);
