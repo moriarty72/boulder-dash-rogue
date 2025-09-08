@@ -446,7 +446,7 @@ public class DungeonRoom(int index, int widthSize, int heightSize, bool spawnTes
             }
 
             spanwFallingItems<Rock>(PackedSceneManager.RockScene, ItemType.Rock, 0.1f);
-            spanwFallingItems<Diamond>(PackedSceneManager.DiamondScene, ItemType.Diamond, 0.1f);
+            spanwFallingItems<Diamond>(PackedSceneManager.DiamondScene, ItemType.Diamond, 0.05f);
             spawnItems();
         }
         else
@@ -469,6 +469,8 @@ public class DungeonRoom(int index, int widthSize, int heightSize, bool spawnTes
             doorObject.CurrentColor = DoorController.Color.Brown;
             doorObject.CurrentState = DoorController.State.Opened;
         }
+
+        doorObject.Initialize();
     }
 
     public void Shutdown()

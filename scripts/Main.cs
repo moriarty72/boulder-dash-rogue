@@ -18,6 +18,12 @@ public partial class Main : Node
     public const int GRID_HEIGHT = 12;
     */
 
+    private class ChangeRoomContext
+    {
+        public DungeonRoomConnection dungeonRoomConnection;
+        public DungeonRoom.Connection connectionSide;
+    }
+
     [Export]
     public bool UseTestLevel = false;
 
@@ -58,7 +64,8 @@ public partial class Main : Node
         gsPlay,
         gsChangeRoom,
         gsRockfordDead,
-        gsGameOver
+        gsGameOver,
+        gsGameOverPressFire
     }
 
     private UserEvent currentUserEvent = UserEvent.ueNone;
@@ -102,6 +109,8 @@ public partial class Main : Node
     private GameState postFadeState;
     private Tween fadeTween;
 
+    private ChangeRoomContext changeRoomContext;
+
     public override void _Ready()
     {
     }
@@ -125,6 +134,16 @@ public partial class Main : Node
     {
         Hud hud = GetNode<CanvasLayer>("HUD") as Hud;
         hud.Update();
+
+        if (gameState == GameState.gsGameOver)
+            GetNode<Label>("HUD/GameOverLabel").Visible = true;
+        else if (gameState == GameState.gsGameOverPressFire)
+            GetNode<Label>("HUD/GameOverPressFireLabel").Visible = true;
+        else
+        {
+            GetNode<Label>("HUD/GameOverLabel").Visible = false;
+            GetNode<Label>("HUD/GameOverPressFireLabel").Visible = false;
+        }
     }
 
     public UserEvent GetInputEvent(double delta)
@@ -174,15 +193,17 @@ public partial class Main : Node
         GetNode<AudioStreamPlayer2D>("Game/ExplosionAudio").Play();
     }
 
-    private void Fade(float value, Action finishAction)
+    private void Fade(float value, double duration, Action finishAction)
     {
+        GetNode<CanvasLayer>("Overlay").Visible = true;
+
         if (fadeTween == null)
         {
             gameState = GameState.gsFading;
 
             fadeTween = GetTree().CreateTween();
 
-            fadeTween.TweenProperty(GetNode<ColorRect>("Overlay/Fade"), "modulate:a", value, 2.5);
+            fadeTween.TweenProperty(GetNode<ColorRect>("Overlay/Fade"), "modulate:a", value, duration);
             fadeTween.Finished += () =>
             {
                 fadeTween.Stop();
@@ -199,7 +220,11 @@ public partial class Main : Node
         {
             case GameState.gsBoot:
                 {
-                    Fade(0, () => gameState = GameState.gsTitle);
+                    GetNode<Node2D>("Game").Visible = false;
+                    GetNode<CanvasLayer>("HUD").Visible = false;
+                    GetNode<CanvasLayer>("Title").Visible = true;
+
+                    Fade(0, 0.8, () => gameState = GameState.gsTitle);
                     break;
                 }
 
@@ -213,7 +238,7 @@ public partial class Main : Node
                     UserEvent userEvent = GetInputEvent(delta);
                     if (userEvent == UserEvent.ueFire)
                     {
-                        Fade(1, () =>
+                        Fade(1, 0.8, () =>
                         {
                             GetNode<CanvasLayer>("Title").Visible = false;
                             gameState = GameState.gsInitialize;
@@ -233,7 +258,9 @@ public partial class Main : Node
                     else
                         InitializeDungeon();
 
-                    Fade(0, () => gameState = GameState.gsPlay);
+                    UpdateHUD();
+
+                    Fade(0, 1.0, () => gameState = GameState.gsPlay);
 
                     break;
                 }
@@ -247,9 +274,20 @@ public partial class Main : Node
 
             case GameState.gsChangeRoom:
                 {
-                    dungeonRoom.Activate(this, rommConnectionSide);
+                    Fade(1, 0.5, () =>
+                    {
+                        dungeonRoom.Deactivate();
 
-                    gameState = GameState.gsPlay;
+                        roomConnection = changeRoomContext.dungeonRoomConnection;
+                        rommConnectionSide = changeRoomContext.connectionSide;
+
+                        dungeonRoom = changeRoomContext.dungeonRoomConnection.DestinationRoom;
+
+                        dungeonRoom.Activate(this, rommConnectionSide);
+
+                        Fade(0, 0.5, () => gameState = GameState.gsPlay);
+                    });
+
                     break;
                 }
 
@@ -261,22 +299,32 @@ public partial class Main : Node
 
             case GameState.gsGameOver:
                 {
-                    if (gameOverTimer == null)
-                        gameOverTimer = new Timer(1);
+                    gameOverTimer ??= new Timer(0.5);
 
                     if (gameOverTimer.IsElapsed(delta))
-                    {
-                        UserEvent userEvent = GetInputEvent(delta);
-                        if (userEvent == UserEvent.ueFire)
-                        {
-                            dungeonRoom.Shutdown();
-                            dungeonLevel = null;
-
-                            gameState = GameState.gsInitialize;
-                        }
-                    }
+                        gameState = GameState.gsGameOverPressFire;
 
                     dungeonRoom.ProcessGameObjects(delta);
+                    UpdateHUD();
+
+                    break;
+                }
+
+            case GameState.gsGameOverPressFire:
+                {
+                    UserEvent userEvent = GetInputEvent(delta);
+                    if (userEvent == UserEvent.ueFire)
+                    {
+                        Fade(1, 0.5, () =>
+                        {
+                            dungeonRoom.Shutdown();
+
+                            dungeonLevel = null;
+                            gameOverTimer = null;
+
+                            gameState = GameState.gsBoot;
+                        });
+                    }
 
                     break;
                 }
@@ -378,14 +426,8 @@ public partial class Main : Node
 
     public void ChangeRoom(DungeonRoomConnection dungeonRoomConnection, DungeonRoom.Connection connectionSide)
     {
-        dungeonRoom.Deactivate();
-
+        changeRoomContext = new() { dungeonRoomConnection = dungeonRoomConnection, connectionSide = connectionSide };
         gameState = GameState.gsChangeRoom;
-
-        roomConnection = dungeonRoomConnection;
-        rommConnectionSide = connectionSide;
-
-        dungeonRoom = dungeonRoomConnection.DestinationRoom;
     }
     #endregion
 }

@@ -24,10 +24,15 @@ public partial class DoorController : BaseGridObjectController
     }
 
     public State CurrentState = State.Locked;
-    public Color CurrentColor = Color.Blue;
+    public Color CurrentColor = Color.Brown;
 
     public DungeonRoomConnection RoomConnection = null;
     public DungeonRoom.Connection ConnectionSide;
+
+    public void Initialize()
+    {
+        SetupNodeObject();
+    }
 
     public void Unlock()
     {
@@ -35,6 +40,11 @@ public partial class DoorController : BaseGridObjectController
     }
 
     public override void ProcessAndUpdate(double delta)
+    {
+        SetupNodeObject();
+    }
+
+    private void SetupNodeObject()
     {
         if (NodeObject == null)
             return;
@@ -46,6 +56,6 @@ public partial class DoorController : BaseGridObjectController
         else
         {
             (NodeObject as Door).SetColorAndState(CurrentColor.ToString(), 0);
-        }
+        }        
     }
 }
