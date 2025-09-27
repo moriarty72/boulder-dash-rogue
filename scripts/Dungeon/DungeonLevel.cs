@@ -74,7 +74,7 @@ namespace ProceduralDungeon.Level
                     int roomCount = rooms.Where(r => r.Weight == w).Count();
                     int roomKeyIndex = rnd.Next(roomCount);
                     DungeonRoom dungeonRoom = rooms[roomOffset + roomKeyIndex];
-                    Coordinate itemPosition = new Coordinate(rnd.Next(1, dungeonRoom.WidthSize - 1), rnd.Next(1, dungeonRoom.HeightSize - 1));
+                    Coordinate itemPosition = new(rnd.Next(1, dungeonRoom.WidthSize - 1), rnd.Next(1, dungeonRoom.HeightSize - 1));
 
                     dungeonRoom.Items.Add(new DungeonItemKey(w + 1, 1000, itemPosition));
                     roomOffset += roomCount;

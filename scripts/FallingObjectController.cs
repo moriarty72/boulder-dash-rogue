@@ -134,7 +134,7 @@ public partial class FallingObjectController : BaseGridObjectController
             case State.RockfordCollision:
                 {
                     Dead();
-                    mainController.SpawnExplosion(GridPosition, true);
+                    mainController.SpawnExplosion(GridPosition, CurrentState == State.RockfordCollision);
 
                     return false;
                 }

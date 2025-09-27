@@ -16,6 +16,15 @@ public class DungeonRoom(int index, int widthSize, int heightSize, bool spawnTes
         Max
     }
 
+    private enum EnemyType : int
+    {
+        eSquare,
+        eButterfly,
+        eKillerStar,
+        eAmoeba,
+        eMax
+    };
+
     private int index = index;
     private readonly int widthSize = widthSize;
     private readonly int heightSize = heightSize;
@@ -359,67 +368,70 @@ public class DungeonRoom(int index, int widthSize, int heightSize, bool spawnTes
         {
             InitilizeLevelGrid();
 
-            // instantiate doors...
-            DungeonRoomConnection roomUpConnection = RoomConnections[(int)DungeonRoom.Connection.Up];
-            DungeonRoomConnection roomRightConnection = RoomConnections[(int)DungeonRoom.Connection.Right];
-            DungeonRoomConnection roomBottomConnection = RoomConnections[(int)DungeonRoom.Connection.Down];
-            DungeonRoomConnection roomLeftConnection = RoomConnections[(int)DungeonRoom.Connection.Left];
-
-            for (int y = 0; y < HeightSize; y++)
+            void spawnRoom()
             {
-                for (int x = 0; x < WidthSize; x++)
+                // instantiate doors...
+                DungeonRoomConnection roomUpConnection = RoomConnections[(int)DungeonRoom.Connection.Up];
+                DungeonRoomConnection roomRightConnection = RoomConnections[(int)DungeonRoom.Connection.Right];
+                DungeonRoomConnection roomBottomConnection = RoomConnections[(int)DungeonRoom.Connection.Down];
+                DungeonRoomConnection roomLeftConnection = RoomConnections[(int)DungeonRoom.Connection.Left];
+
+                for (int y = 0; y < HeightSize; y++)
                 {
-                    Vector2I tilePosition = new(x, y);
-
-                    if ((roomUpConnection != null) && (y == 0) && (x == RoomConnectionPositions[(int)DungeonRoom.Connection.Up]))
+                    for (int x = 0; x < WidthSize; x++)
                     {
-                        SpawnDoor(roomUpConnection, DungeonRoom.Connection.Up, tilePosition);
-                        continue;
-                    }
+                        Vector2I tilePosition = new(x, y);
 
-                    if ((roomRightConnection != null) && (x == WidthSize - 1) && (y == RoomConnectionPositions[(int)DungeonRoom.Connection.Right]))
-                    {
-                        SpawnDoor(roomRightConnection, DungeonRoom.Connection.Right, tilePosition);
-                        continue;
-                    }
+                        if ((roomUpConnection != null) && (y == 0) && (x == RoomConnectionPositions[(int)DungeonRoom.Connection.Up]))
+                        {
+                            SpawnDoor(roomUpConnection, DungeonRoom.Connection.Up, tilePosition);
+                            continue;
+                        }
 
-                    if ((roomBottomConnection != null) && (y == HeightSize - 1) && (x == RoomConnectionPositions[(int)DungeonRoom.Connection.Down]))
-                    {
-                        SpawnDoor(roomBottomConnection, DungeonRoom.Connection.Down, tilePosition);
-                        continue;
-                    }
+                        if ((roomRightConnection != null) && (x == WidthSize - 1) && (y == RoomConnectionPositions[(int)DungeonRoom.Connection.Right]))
+                        {
+                            SpawnDoor(roomRightConnection, DungeonRoom.Connection.Right, tilePosition);
+                            continue;
+                        }
 
-                    if ((roomLeftConnection != null) && (x == 0) && (y == RoomConnectionPositions[(int)DungeonRoom.Connection.Left]))
-                    {
-                        SpawnDoor(roomLeftConnection, DungeonRoom.Connection.Left, tilePosition);
-                        continue;
-                    }
+                        if ((roomBottomConnection != null) && (y == HeightSize - 1) && (x == RoomConnectionPositions[(int)DungeonRoom.Connection.Down]))
+                        {
+                            SpawnDoor(roomBottomConnection, DungeonRoom.Connection.Down, tilePosition);
+                            continue;
+                        }
 
-                    bool isCorner = ((x == 0) && (y == 0)) || ((x == 0) && (y == (HeightSize - 1))) || ((x == (WidthSize - 1)) && (y == 0)) || ((x == (WidthSize - 1)) && (y == (HeightSize - 1)));
-                    bool isSide = ((x > 0) && (x < WidthSize) && ((y == 0) || (y == (HeightSize - 1)))) || ((y > 0) && (y < HeightSize) && ((x == 0) || (x == (WidthSize - 1))));
+                        if ((roomLeftConnection != null) && (x == 0) && (y == RoomConnectionPositions[(int)DungeonRoom.Connection.Left]))
+                        {
+                            SpawnDoor(roomLeftConnection, DungeonRoom.Connection.Left, tilePosition);
+                            continue;
+                        }
 
-                    if (isCorner || isSide)
-                    {
-                        AddGridItem<MetalWall, BaseGridObjectController>(PackedSceneManager.MetalWallScene, ItemType.MetalWall, new(x * Global.SPRITE_WIDTH, y * Global.SPRITE_HEIGHT), new(x, y));
-                    }
-                    else
-                    {
-                        AddGridItem<Mud1, BaseGridObjectController>(PackedSceneManager.MudScene, ItemType.Mud, new(x * Global.SPRITE_WIDTH, y * Global.SPRITE_HEIGHT), new(x, y));
+                        bool isCorner = ((x == 0) && (y == 0)) || ((x == 0) && (y == (HeightSize - 1))) || ((x == (WidthSize - 1)) && (y == 0)) || ((x == (WidthSize - 1)) && (y == (HeightSize - 1)));
+                        bool isSide = ((x > 0) && (x < WidthSize) && ((y == 0) || (y == (HeightSize - 1)))) || ((y > 0) && (y < HeightSize) && ((x == 0) || (x == (WidthSize - 1))));
+
+                        if (isCorner || isSide)
+                        {
+                            AddGridItem<MetalWall, BaseGridObjectController>(PackedSceneManager.MetalWallScene, ItemType.MetalWall, new(x * Global.SPRITE_WIDTH, y * Global.SPRITE_HEIGHT), new(x, y));
+                        }
+                        else
+                        {
+                            AddGridItem<Mud1, BaseGridObjectController>(PackedSceneManager.MudScene, ItemType.Mud, new(x * Global.SPRITE_WIDTH, y * Global.SPRITE_HEIGHT), new(x, y));
+                        }
                     }
                 }
             }
 
-            void spanwFallingItems<T>(PackedScene itemScene, ItemType itemType, float perc) where T: Node2D
+            void spanwFallingItems<T>(PackedScene itemScene, ItemType itemType, float perc) where T : Node2D
             {
                 int itemCount = rnd.Next((int)(WidthSize * HeightSize * perc));
                 for (int i = 0; i < itemCount; i++)
                 {
                     Vector2I position = new(rnd.Next(2, WidthSize - 2), rnd.Next(2, HeightSize - 2));
-                    
+
                     RemoveGridItem(position);
                     AddGridItem<T, FallingObjectController>(itemScene, itemType, new(position.X * Global.SPRITE_WIDTH, position.Y * Global.SPRITE_HEIGHT), position);
                 }
-                
+
             }
 
             void spawnItems()
@@ -445,8 +457,44 @@ public class DungeonRoom(int index, int widthSize, int heightSize, bool spawnTes
                 });
             }
 
+            void spawnEnemies(int count)
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    // random chose enemy (square, butterfly, killerstar, amoeba)
+                    EnemyType enemyType = (EnemyType)rnd.Next(0, (int)EnemyType.eMax);
+
+
+                    if (enemyType == EnemyType.eAmoeba)
+                    {
+                        // choose amoeba random position
+                    }
+                    else
+                    {
+                        // random chose enemy box size (max = 6, min = 3)
+                        Vector2I enemyBoxSize = new(rnd.Next(3, 6), rnd.Next(3, 6));
+                        Vector2I position = new(rnd.Next(2, WidthSize - 2), rnd.Next(2, HeightSize - 2));
+
+                        for (int x = position.X; x < position.X + enemyBoxSize.X; x++)
+                        {
+                            for (int y = position.Y; y < position.Y + enemyBoxSize.Y; y++)
+                            {
+                                RemoveGridItem(new(x, y));
+                            }
+                        }
+
+                        if (enemyType == EnemyType.eButterfly)
+                            AddGridItem<EnemyButterfly, EnemyButterflyController>(PackedSceneManager.EnemyButterflyScene, ItemType.EnemyButterfly, new(position.X * Global.SPRITE_WIDTH, position.Y * Global.SPRITE_HEIGHT), position);
+                        else
+                            AddGridItem<EnemySquare, EnemySquareController>(PackedSceneManager.EnemySquareScene, ItemType.EnemySquare, new(position.X * Global.SPRITE_WIDTH, position.Y * Global.SPRITE_HEIGHT), position);
+                    }
+                }
+            }
+
+            spawnRoom();
             spanwFallingItems<Rock>(PackedSceneManager.RockScene, ItemType.Rock, 0.1f);
             spanwFallingItems<Diamond>(PackedSceneManager.DiamondScene, ItemType.Diamond, 0.05f);
+            spawnEnemies(rnd.Next(5));
             spawnItems();
         }
         else
@@ -472,7 +520,6 @@ public class DungeonRoom(int index, int widthSize, int heightSize, bool spawnTes
 
         doorObject.Initialize();
     }
-
     public void Shutdown()
     {
         if (rockfordObject != null)
@@ -483,7 +530,6 @@ public class DungeonRoom(int index, int widthSize, int heightSize, bool spawnTes
 
         RemoveAllGridObjects();
     }
-
     public void ProcessGameObjects(double delta)
     {
         for (int i = 0; i < WidthSize * HeightSize; i++)

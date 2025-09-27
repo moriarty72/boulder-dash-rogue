@@ -72,6 +72,9 @@ public partial class EnemySquareController : BaseGridObjectController
 
     public override void ProcessAndUpdate(double delta)
     {
+        if (Type == ItemType.None) // daed object?
+            return;
+            
         if (!processTimer.IsElapsed(delta))
             return;
 
