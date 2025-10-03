@@ -117,7 +117,7 @@ public partial class Main : Node
 
     private void InitTestLevel()
     {
-        dungeonRoom = new DungeonRoom(0, testLevelGridSize.X, testLevelGridSize.Y, true);
+        dungeonRoom = new DungeonRoom(0, testLevelGridSize.X, testLevelGridSize.Y, new Random(seed), true);
         dungeonRoom.Activate(this, DungeonRoom.Connection.Max);
     }
 

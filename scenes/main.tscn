@@ -16,9 +16,6 @@
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_o5qli"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_trceg"]
-font_size = 92
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_a8y0u"]
 atlas = ExtResource("4_trceg")
 region = Rect2(0, 0, 64, 64)
@@ -76,6 +73,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="LabelSettings" id="LabelSettings_trceg"]
+font_size = 92
+
 [sub_resource type="LabelSettings" id="LabelSettings_a8y0u"]
 font = ExtResource("10_choun")
 font_size = 27
@@ -88,7 +88,7 @@ testLevelGridSize = Vector2i(40, 24)
 roomGridWidth = 10
 roomGridHeight = 10
 roomCount = 10
-seed = 2014
+seed = 1972
 deepLevel = 5
 minRoomWidthSize = 20
 minRoomHeightSize = 12
@@ -108,11 +108,24 @@ position = Vector2(641, 300)
 scale = Vector2(5.01333, 3.72)
 texture = ExtResource("2_eb6dy")
 
+[node name="RockfordHead" type="AnimatedSprite2D" parent="Title"]
+texture_filter = 1
+position = Vector2(619, 468)
+scale = Vector2(2.5625, 2.07813)
+sprite_frames = SubResource("SpriteFrames_yc10j")
+autoplay = "default"
+frame = 5
+frame_progress = 0.0143074
+
 [node name="Text" type="Label" parent="Title"]
-offset_left = 110.0
-offset_top = 223.0
-offset_right = 1180.0
-offset_bottom = 398.0
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -156.5
+offset_bottom = -5.5
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_fonts/font = ExtResource("10_choun")
 theme_override_font_sizes/font_size = 1
 text = "Boulder Dash 
@@ -120,20 +133,15 @@ Dungeon"
 label_settings = SubResource("LabelSettings_trceg")
 horizontal_alignment = 1
 
-[node name="RockfordHead" type="AnimatedSprite2D" parent="Title"]
-texture_filter = 1
-position = Vector2(605, 468)
-scale = Vector2(2.5625, 2.07813)
-sprite_frames = SubResource("SpriteFrames_yc10j")
-autoplay = "default"
-frame = 5
-frame_progress = 0.0143074
-
 [node name="Label" type="Label" parent="Title"]
-offset_left = 389.0
-offset_top = 549.0
-offset_right = 839.0
-offset_bottom = 572.0
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -208.0
+offset_bottom = -186.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "Press fire to start"
 label_settings = SubResource("LabelSettings_a8y0u")
 horizontal_alignment = 1
@@ -182,7 +190,6 @@ visible = false
 script = ExtResource("10_ya4ey")
 
 [node name="ScoreLabel" type="Label" parent="HUD"]
-visible = false
 offset_left = 10.0
 offset_right = 354.0
 offset_bottom = 51.0
@@ -193,22 +200,29 @@ theme_override_font_sizes/font_size = 64
 text = "SCORE:"
 
 [node name="GameOverLabel" type="Label" parent="HUD"]
-visible = false
-offset_left = 123.0
-offset_top = 308.0
-offset_right = 1187.0
-offset_bottom = 410.0
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -51.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("10_choun")
 theme_override_font_sizes/font_size = 128
 text = "GAME OVER"
+horizontal_alignment = 1
 
 [node name="GameOverPressFireLabel" type="Label" parent="HUD"]
-visible = false
-offset_left = 426.0
-offset_top = 428.0
-offset_right = 825.0
-offset_bottom = 503.0
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 52.5
+offset_bottom = 127.5
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("10_choun")
 theme_override_font_sizes/font_size = 44
@@ -222,6 +236,9 @@ horizontal_alignment = 1
 top_level = true
 z_index = 3
 y_sort_enabled = true
-offset_right = 1280.0
-offset_bottom = 768.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0, 0, 0, 1)

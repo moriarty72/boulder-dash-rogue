@@ -61,7 +61,10 @@ public partial class FallingObjectController : BaseGridObjectController
                     else if (gridItem.Type == ItemType.Rockford)
                         return State.RockfordCollision;
                     else if ((gridItem.Type == ItemType.EnemySquare) || (gridItem.Type == ItemType.EnemyButterfly))
+                    {
+                        gridItem.Dead();
                         return State.EnemyCollision;
+                    }
                     else
                         return State.GenericCollision;
                 }
@@ -133,8 +136,8 @@ public partial class FallingObjectController : BaseGridObjectController
             case State.EnemyCollision:
             case State.RockfordCollision:
                 {
-                    Dead();
                     mainController.SpawnExplosion(GridPosition, CurrentState == State.RockfordCollision);
+                    Dead();
 
                     return false;
                 }

@@ -150,7 +150,7 @@ namespace ProceduralDungeon.Level
             int roomWidthSize = rnd.Next(minRoomWidthSize, maxRoomWidthSize);
             int roomHeightSize = rnd.Next(minRoomHeightSize, maxRoomHeightSize);
 
-            DungeonRoom startRoom = new(0, roomWidthSize, roomHeightSize)
+            DungeonRoom startRoom = new(0, roomWidthSize, roomHeightSize, rnd)
             {
                 Position = new Coordinate(width >> 1, height >> 1),
                 Weight = GetRoomWeight(),
@@ -180,7 +180,7 @@ namespace ProceduralDungeon.Level
                 int roomWidthSize = rnd.Next(minRoomWidthSize, maxRoomWidthSize);
                 int roomHeightSize = rnd.Next(minRoomHeightSize, maxRoomHeightSize);
 
-                DungeonRoom newRoom = new DungeonRoom(0, roomWidthSize, roomHeightSize)
+                DungeonRoom newRoom = new DungeonRoom(0, roomWidthSize, roomHeightSize, rnd)
                 {
                     Index = rooms.Count,
                     Weight = GetRoomWeight(),

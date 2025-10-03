@@ -5,7 +5,7 @@ using System.Linq;
 using Godot;
 using ProceduralDungeon.Level;
 
-public class DungeonRoom(int index, int widthSize, int heightSize, bool spawnTestLevel = false)
+public class DungeonRoom(int index, int widthSize, int heightSize, Random rnd, bool spawnTestLevel = false)
 {
     public enum Connection : int
     {
@@ -30,8 +30,6 @@ public class DungeonRoom(int index, int widthSize, int heightSize, bool spawnTes
     private readonly int heightSize = heightSize;
 
     private readonly bool spawnTestLevel = spawnTestLevel;
-
-    private Random rnd = new Random(System.Environment.TickCount);
 
     private Main mainController = null;
     private List<BaseGridObjectController> roomMapObjects = null;
@@ -165,7 +163,10 @@ public class DungeonRoom(int index, int widthSize, int heightSize, bool spawnTes
     public void RemoveGridItem(Vector2I position)
     {
         int index = GetGridIndex(position.X, position.Y);
-        roomMapObjects[index]?.Dead();
+        if (index >= roomMapObjects.Count)
+            GD.Print("ERROR RemoveGridItem: index out of bounds");
+        else
+            roomMapObjects[index]?.Dead();
     }
 
     public void KillGridItem(Vector2I position)
@@ -177,7 +178,13 @@ public class DungeonRoom(int index, int widthSize, int heightSize, bool spawnTes
     public BaseGridObjectController GetGridItem(int x, int y)
     {
         int index = GetGridIndex(x, y);
-        return roomMapObjects[index];
+        if (index > roomMapObjects.Count)
+        {
+            GD.Print("ERROR GetGridItem: index out of bounds");
+            return null;
+        }
+        else
+            return roomMapObjects[index];
     }
 
     public void SwapGridItems(Vector2I prevPosition, Vector2I newPosition, bool replaceNext)
@@ -473,7 +480,7 @@ public class DungeonRoom(int index, int widthSize, int heightSize, bool spawnTes
                     {
                         // random chose enemy box size (max = 6, min = 3)
                         Vector2I enemyBoxSize = new(rnd.Next(3, 6), rnd.Next(3, 6));
-                        Vector2I position = new(rnd.Next(2, WidthSize - 2), rnd.Next(2, HeightSize - 2));
+                        Vector2I position = new(rnd.Next(2, WidthSize - 2 - enemyBoxSize.X), rnd.Next(2, HeightSize - 2 - enemyBoxSize.Y));
 
                         for (int x = position.X; x < position.X + enemyBoxSize.X; x++)
                         {
