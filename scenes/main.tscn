@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://b70onn202o232"]
+[gd_scene load_steps=32 format=3 uid="uid://b70onn202o232"]
 
 [ext_resource type="Script" uid="uid://bn5mtotml51bv" path="res://scripts/Main.cs" id="1_o5qli"]
 [ext_resource type="AudioStream" uid="uid://0fodhcl5ss8k" path="res://assets/audio/exploded.ogg" id="2_0wfyh"]
@@ -13,7 +13,12 @@
 [ext_resource type="AudioStream" uid="uid://li3wgfr81wwi" path="res://assets/audio/walk_e.ogg" id="9_85g3d"]
 [ext_resource type="FontFile" uid="uid://dcq8iph28bvxe" path="res://font/Boulder Dash 6128.ttf" id="10_choun"]
 [ext_resource type="Script" uid="uid://dyowijri5e0sm" path="res://scripts/Hud.cs" id="10_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://cfqe8b1somurl" path="res://assets/key-blue.png" id="14_0ld40"]
 [ext_resource type="Shader" uid="uid://c5lqv3jyyqc6i" path="res://shaders/crt.gdshader" id="14_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://bvhlt7ghm08be" path="res://assets/key-green.png" id="15_gqmmt"]
+[ext_resource type="Texture2D" uid="uid://c8qckcnae35tb" path="res://assets/key-red.png" id="16_yc10j"]
+[ext_resource type="Texture2D" uid="uid://c40estub5o8kw" path="res://assets/key-silver.png" id="17_jscy8"]
+[ext_resource type="Texture2D" uid="uid://bt45qt38sxdjs" path="res://assets/key-yellow.png" id="18_pm3ni"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_o5qli"]
 
@@ -198,13 +203,13 @@ label_settings = SubResource("LabelSettings_a8y0u")
 horizontal_alignment = 1
 
 [node name="HUD" type="CanvasLayer" parent="."]
-visible = false
 script = ExtResource("10_ya4ey")
 
 [node name="ScoreLabel" type="Label" parent="HUD"]
 offset_left = 10.0
+offset_top = 5.0
 offset_right = 354.0
-offset_bottom = 51.0
+offset_bottom = 56.0
 theme_override_colors/font_color = Color(1, 1, 0.988235, 1)
 theme_override_colors/font_shadow_color = Color(0.29219, 0.29219, 0.29219, 1)
 theme_override_fonts/font = ExtResource("10_choun")
@@ -242,7 +247,36 @@ text = "Press fire
 "
 horizontal_alignment = 1
 
+[node name="KeyContainer" type="HBoxContainer" parent="HUD"]
+clip_contents = true
+anchors_preset = -1
+offset_left = 943.0
+offset_right = 1279.0
+offset_bottom = 64.0
+alignment = 2
+
+[node name="Blue" type="TextureRect" parent="HUD/KeyContainer"]
+layout_mode = 2
+texture = ExtResource("14_0ld40")
+
+[node name="Green" type="TextureRect" parent="HUD/KeyContainer"]
+layout_mode = 2
+texture = ExtResource("15_gqmmt")
+
+[node name="Red" type="TextureRect" parent="HUD/KeyContainer"]
+layout_mode = 2
+texture = ExtResource("16_yc10j")
+
+[node name="Silver" type="TextureRect" parent="HUD/KeyContainer"]
+layout_mode = 2
+texture = ExtResource("17_jscy8")
+
+[node name="Yellow" type="TextureRect" parent="HUD/KeyContainer"]
+layout_mode = 2
+texture = ExtResource("18_pm3ni")
+
 [node name="Overlay" type="CanvasLayer" parent="."]
+visible = false
 
 [node name="Fade" type="ColorRect" parent="Overlay"]
 top_level = true
@@ -255,9 +289,9 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="Shader" type="CanvasLayer" parent="."]
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+[node name="CRT" type="ColorRect" parent="Shader"]
 material = SubResource("ShaderMaterial_trceg")
 offset_right = 1279.0
 offset_bottom = 760.0

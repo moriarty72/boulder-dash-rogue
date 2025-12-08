@@ -223,6 +223,7 @@ public partial class Main : Node
                     GetNode<Node2D>("Game").Visible = false;
                     GetNode<CanvasLayer>("HUD").Visible = false;
                     GetNode<CanvasLayer>("Title").Visible = true;
+                    GetNode<CanvasLayer>("Shader").Visible = true;
 
                     Fade(0, 0.8, () => gameState = GameState.gsTitle);
                     break;
