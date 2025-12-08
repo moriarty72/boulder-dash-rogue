@@ -1,21 +1,31 @@
 shader_type canvas_item;
-
-uniform vec2 screen_resolution = vec2(1024, 768);
-uniform float scanline_intensity : hint_range(0.0, 1.0) = 0.1;
-uniform float color_bleed_weight : hint_range(0.0, 1.0) = 0.65;
-
-uniform sampler2D screen_texture : hint_screen_texture, filter_nearest;
+uniform sampler2D ST : hint_screen_texture, filter_linear_mipmap_anisotropic;
+uniform vec4 scanline_color : source_color = vec4(0, 0, 0, 1);
+uniform vec4 flicker_color : source_color = vec4(0, 0, 0, 1);
+uniform float scanlines_count = 10.0;
+uniform float scanlines_intensity = 0.05;
+uniform float flicker_speed = 30.0;
+uniform float flicker_intensity : hint_range(0.0, 1.0, 0.001) = 0.025;
+uniform float color_offset = 1.5;
+uniform float blur = 0.15;
 
 void fragment() {
-	// Darken top halves of pixels
-	float color_dark_offset = 0.10;
-	int y_pos = int(floor(SCREEN_UV.y * screen_resolution.y * 2.0));
-	if (int(floor((float(y_pos) / 2.0))) * 2 == y_pos)
-		color_dark_offset = scanline_intensity;
+	vec2 pixel_size = 1.0 / vec2(textureSize(ST, 0));
+	float offset = color_offset * pixel_size.x;
 
-	// Blend pixel with left and top pixel to simulate color bleeding
-	vec4 adjacent_pixel_color_average = texture(screen_texture, SCREEN_UV - vec2(1.0 / screen_resolution.x, 0)) * 0.5 + texture(screen_texture, SCREEN_UV - vec2(0, 1.0 / screen_resolution.y)) * 0.15;
-	vec4 this_pixel_color = texture(screen_texture, SCREEN_UV);
+	// chromatic aberration
+	float channel_r = textureLod(ST, SCREEN_UV + vec2(offset, 0.0), blur).r;
+	float channel_g = textureLod(ST, SCREEN_UV, blur).g;
+	float channel_b = textureLod(ST, SCREEN_UV + vec2(-offset, 0.0), blur).b;
+	vec4 aberrate = vec4(channel_r, channel_g, channel_b, 1.0);
 
-	COLOR = adjacent_pixel_color_average * color_bleed_weight + this_pixel_color * (1.0 - color_bleed_weight) - vec4(vec3(color_dark_offset), 0);
+	// scanline flicker
+	float mix_value = sin((UV.y - (TIME * flicker_speed)) * 10.0) * flicker_intensity;
+	vec4 flicker = mix(aberrate, flicker_color, mix_value);
+
+	// scanlines
+	float scanlines = sin(FRAGCOORD.y * scanlines_count) * scanlines_intensity;
+	vec4 final = mix(flicker, scanline_color, scanlines);
+
+	COLOR = final;
 }

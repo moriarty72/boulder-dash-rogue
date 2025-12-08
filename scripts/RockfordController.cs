@@ -143,6 +143,9 @@ public partial class RockfordController : BaseGridObjectController
         else if (gridItem.Type == ItemType.Diamond)
         {
             mainController.RemoveGridItem(gridItem.GridPosition);
+            mainController.PlayAudio("DiamondCollectAudio");
+
+            RockfordStatusBag.Score += 10;
         }
     }
 

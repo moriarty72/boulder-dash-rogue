@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Reflection.Metadata.Ecma335;
 using Godot;
 using ProceduralDungeon.Level;
 
@@ -229,13 +230,16 @@ public class DungeonRoom(int index, int widthSize, int heightSize, Random rnd, b
         return rockfordObject.GridPosition;
     }
 
-    public void SpawnExplosion(Vector2I position)
+    public bool SpawnExplosion(Vector2I position)
     {
+        bool isRockfordKilled = false;
         for (int x = position.X - 1; x < position.X + 2; x++)
         {
             for (int y = position.Y - 1; y < position.Y + 2; y++)
             {
                 BaseGridObjectController gridItem = GetGridItem(x, y);
+
+                isRockfordKilled |= gridItem.Type == ItemType.Rockford;
                 if (gridItem.Type != ItemType.MetalWall)
                 {
                     RemoveGridItem(new(x, y));
@@ -247,6 +251,8 @@ public class DungeonRoom(int index, int widthSize, int heightSize, Random rnd, b
                 }
             }
         }
+
+        return isRockfordKilled;
     }
 
     public BaseGridObjectController SpawnRockford(Vector2I position)
@@ -537,12 +543,35 @@ public class DungeonRoom(int index, int widthSize, int heightSize, Random rnd, b
 
         RemoveAllGridObjects();
     }
+
+    private bool CheckEnemyRockfordCollision(Vector2I enemyPosition)
+    {
+        Vector2I rockfordPosition = rockfordObject.GridPosition;
+        if (((((enemyPosition.X + 1) == rockfordPosition.X) || ((enemyPosition.X - 1) == rockfordPosition.X)) && (enemyPosition.Y == rockfordPosition.Y)) ||
+            ((((enemyPosition.Y + 1) == rockfordPosition.Y) || ((enemyPosition.Y - 1) == rockfordPosition.Y)) && (enemyPosition.X == rockfordPosition.X)))
+            return true;
+
+        return false;
+    }
+
     public void ProcessGameObjects(double delta)
     {
+        List<BaseGridObjectController> enemies = roomMapObjects.FindAll(obj => (obj.Type == ItemType.EnemyButterfly) || (obj.Type == ItemType.EnemySquare));
+        if (enemies.Count > 0)
+        {
+            var collisionEnemy = enemies.Find(obj => CheckEnemyRockfordCollision(obj.GridPosition));
+            if (collisionEnemy != null)
+            {
+                collisionEnemy.Dead();
+                mainController.SpawnExplosion(collisionEnemy.GridPosition, true);
+            }
+        }
+
         for (int i = 0; i < WidthSize * HeightSize; i++)
         {
             if (roomMapObjects.Count > 0)
                 roomMapObjects[i]?.ProcessAndUpdate(delta);
         }
+
     }
 }

@@ -185,9 +185,9 @@ public partial class Main : Node
 
     public void SpawnExplosion(Vector2I position, bool isRockfordDead)
     {
-        dungeonRoom.SpawnExplosion(position);
+        bool rockfordKilled = dungeonRoom.SpawnExplosion(position);
 
-        if (isRockfordDead)
+        if (isRockfordDead || rockfordKilled)
             gameState = GameState.gsRockfordDead;
 
         GetNode<AudioStreamPlayer2D>("Game/ExplosionAudio").Play();
