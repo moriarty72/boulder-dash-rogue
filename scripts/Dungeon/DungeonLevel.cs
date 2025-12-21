@@ -29,6 +29,9 @@ namespace ProceduralDungeon.Level
 
         public DungeonLevel(int width, int height, int roomCount, int seed, int weightCount, int minRoomWidthSize, int minRoomHeightSize, int maxRoomWidthSize, int maxRoomHeightSize)
         {
+            if (seed == -1)
+                seed = (new Random((int)DateTime.Now.Ticks)).Next();
+
             this.width = width;
             this.height = height;
             this.roomCount = roomCount;
@@ -84,7 +87,7 @@ namespace ProceduralDungeon.Level
 
         private void InitializeRoomWeights(int weightCount)
         {
-            List<float> wightPercent = new List<float>(new float[weightCount]);
+            List<float> wightPercent = [.. new float[weightCount]];
 
             for (int i = 0; i < weightCount; i++)
                 wightPercent[i] = rnd.Next(1, 100);

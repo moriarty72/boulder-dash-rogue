@@ -34,7 +34,7 @@ public class DungeonRoom(int index, int widthSize, int heightSize, Random rnd, b
 
     private Main mainController = null;
     private List<BaseGridObjectController> roomMapObjects = null;
-    private static BaseGridObjectController rockfordObject;
+    private BaseGridObjectController rockfordObject;
 
     private int weight = 0;
     private Coordinate position;
@@ -60,31 +60,28 @@ public class DungeonRoom(int index, int widthSize, int heightSize, Random rnd, b
             SpawnTestLevel(new(1, 1));
         else
         {
-            SpawnLevelObjectsAndTiles(new(1, 1));
-            if (rockfordObject == null)
-                SpawnRockford(new(1, 1));
-            else
+            Vector2I rockfordSpawPosition;
+            if (connectionSide == Connection.Up)
             {
-                Vector2I rockfordSpawPosition = new(1, 1);
-                if (connectionSide == Connection.Up)
-                {
-                    rockfordSpawPosition = new(RoomConnectionPositions[(int)Connection.Down], HeightSize - 2);
-                }
-                else if (connectionSide == Connection.Down)
-                {
-                    rockfordSpawPosition = new(RoomConnectionPositions[(int)Connection.Up], 1);
-                }
-                else if (connectionSide == Connection.Left)
-                {
-                    rockfordSpawPosition = new(WidthSize - 2, RoomConnectionPositions[(int)Connection.Right]);
-                }
-                else if (connectionSide == Connection.Right)
-                {
-                    rockfordSpawPosition = new(1, RoomConnectionPositions[(int)Connection.Left]);
-                }
-
-                SpawnRockford(rockfordSpawPosition);
+                rockfordSpawPosition = new(RoomConnectionPositions[(int)Connection.Down], HeightSize - 2);
             }
+            else if (connectionSide == Connection.Down)
+            {
+                rockfordSpawPosition = new(RoomConnectionPositions[(int)Connection.Up], 1);
+            }
+            else if (connectionSide == Connection.Left)
+            {
+                rockfordSpawPosition = new(WidthSize - 2, RoomConnectionPositions[(int)Connection.Right]);
+            }
+            else if (connectionSide == Connection.Right)
+            {
+                rockfordSpawPosition = new(1, RoomConnectionPositions[(int)Connection.Left]);
+            } else
+            {
+                rockfordSpawPosition = new(1, 1);
+            }
+
+            SpawnLevelObjectsAndTiles(rockfordSpawPosition);
         }
     }
 
@@ -259,12 +256,17 @@ public class DungeonRoom(int index, int widthSize, int heightSize, Random rnd, b
     {
         RemoveGridItem(position);
         rockfordObject = AddGridItem<Rockford, RockfordController>(PackedSceneManager.RockfordScene, ItemType.Rockford, new(position.X * Global.SPRITE_WIDTH, position.Y * Global.SPRITE_HEIGHT), position);
-
         mainController.AttachCameraToEntity(rockfordObject.NodeObject);
 
         return rockfordObject;
     }
     #endregion
+
+    private void ResumeRockford(Vector2I position)
+    {
+        rockfordObject.SetGridPosition(position);
+        mainController.AttachCameraToEntity(rockfordObject.NodeObject);
+    }
 
     private void SpawnTestLevel(Vector2I rockfordPosition)
     {
@@ -509,10 +511,13 @@ public class DungeonRoom(int index, int widthSize, int heightSize, Random rnd, b
             spanwFallingItems<Diamond>(PackedSceneManager.DiamondScene, ItemType.Diamond, 0.05f);
             spawnEnemies(rnd.Next(5));
             spawnItems();
+
+            SpawnRockford(rockfordPosition);
         }
         else
         {
             roomMapObjects.ForEach(obj => obj?.Respawn());
+            ResumeRockford(rockfordPosition);
         }
     }
     private void SpawnDoor(DungeonRoomConnection roomConnection, DungeonRoom.Connection connection, Vector2I position)

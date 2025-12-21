@@ -5,7 +5,7 @@ using System.Dynamic;
 
 public partial class EnemyButterflyController : BaseGridObjectController
 {
-    private Timer processTimer = new(0.35);
+    private Timer processTimer = new(0.5);
 
     private void MoveToRockford(double delta)
     {
@@ -42,8 +42,6 @@ public partial class EnemyButterflyController : BaseGridObjectController
 
         PrevGridPosition = GridPosition;
         GridPosition = calculateNextAvailableMove(calculateMoveOffset());
-
-
     }
 
     public override void ProcessAndUpdate(double delta)

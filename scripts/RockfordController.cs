@@ -50,7 +50,6 @@ public partial class RockfordController : BaseGridObjectController
         }
         return false;
     }
-
     private bool CanRockfordMove(double delta, Vector2I nextPlayerPosition, MoveDirection rockfordDirection)
     {
         BaseGridObjectController gridItem = mainController.GetGridItem(nextPlayerPosition.X, nextPlayerPosition.Y);
@@ -119,7 +118,7 @@ public partial class RockfordController : BaseGridObjectController
         }
         return true;
     }
-
+    
     public void RockfordFireAction(Vector2I position, MoveDirection direction)
     {
         BaseGridObjectController gridItem = null;
