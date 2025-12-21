@@ -1,8 +1,9 @@
-[gd_scene load_steps=32 format=3 uid="uid://b70onn202o232"]
+[gd_scene load_steps=33 format=3 uid="uid://b70onn202o232"]
 
 [ext_resource type="Script" uid="uid://bn5mtotml51bv" path="res://scripts/Main.cs" id="1_o5qli"]
 [ext_resource type="AudioStream" uid="uid://0fodhcl5ss8k" path="res://assets/audio/exploded.ogg" id="2_0wfyh"]
 [ext_resource type="Texture2D" uid="uid://dckqh0hymic7l" path="res://assets/title.png" id="2_eb6dy"]
+[ext_resource type="AudioStream" uid="uid://dgo4r1g8j6xu3" path="res://assets/audio/original-theme.mp3" id="2_gqmmt"]
 [ext_resource type="AudioStream" uid="uid://21284lqel317" path="res://assets/audio/diamond_collect.ogg" id="3_sugp2"]
 [ext_resource type="AudioStream" uid="uid://bp656jhjyxpfc" path="res://assets/audio/stone_2.ogg" id="4_jyhfs"]
 [ext_resource type="AudioStream" uid="uid://dssjajw4rwjfa" path="res://assets/audio/stone.ogg" id="4_tbgi4"]
@@ -126,6 +127,11 @@ drag_vertical_enabled = true
 drag_horizontal_offset = 1.0
 drag_vertical_offset = 1.0
 
+[node name="MainTheme" type="AudioStreamPlayer2D" parent="Game"]
+stream = ExtResource("2_gqmmt")
+attenuation = 0.00728931
+parameters/looping = true
+
 [node name="ExplosionAudio" type="AudioStreamPlayer2D" parent="Game"]
 stream = ExtResource("2_0wfyh")
 
@@ -153,7 +159,6 @@ stream = ExtResource("9_85g3d")
 attenuation = 0.00728931
 
 [node name="Title" type="CanvasLayer" parent="."]
-visible = false
 
 [node name="Background" type="ColorRect" parent="Title"]
 offset_right = 1276.0
@@ -190,7 +195,7 @@ Dungeon"
 label_settings = SubResource("LabelSettings_trceg")
 horizontal_alignment = 1
 
-[node name="Label" type="Label" parent="Title"]
+[node name="PressFire" type="Label" parent="Title"]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -203,7 +208,39 @@ text = "Press fire to start"
 label_settings = SubResource("LabelSettings_a8y0u")
 horizontal_alignment = 1
 
+[node name="Credits" type="Label" parent="Title"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -152.0
+offset_bottom = -105.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Original game by Peter liepa and chris grey 
+First start software (c) 1984"
+label_settings = SubResource("LabelSettings_a8y0u")
+horizontal_alignment = 1
+
+[node name="CreditsNew" type="Label" parent="Title"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -80.0
+offset_right = -1.0
+offset_bottom = -33.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Remade and reinterpreted in godot engine
+by riccardo ceccato (rickmoriarty@gmail.com) 2026"
+label_settings = SubResource("LabelSettings_a8y0u")
+horizontal_alignment = 1
+
 [node name="HUD" type="CanvasLayer" parent="."]
+visible = false
 script = ExtResource("10_ya4ey")
 
 [node name="ScoreLabel" type="Label" parent="HUD"]
@@ -293,5 +330,6 @@ color = Color(0, 0, 0, 1)
 
 [node name="CRT" type="ColorRect" parent="Shader"]
 material = SubResource("ShaderMaterial_trceg")
+offset_top = 6.0
 offset_right = 1279.0
-offset_bottom = 760.0
+offset_bottom = 766.0

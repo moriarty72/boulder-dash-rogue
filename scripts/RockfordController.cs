@@ -76,10 +76,7 @@ public partial class RockfordController : BaseGridObjectController
 
                 case ItemType.Diamond:
                     {
-                        mainController.RemoveGridItem(gridItem.GridPosition);
-                        mainController.PlayAudio("DiamondCollectAudio");
-
-                        RockfordStatusBag.Score += 10;
+                        CollectDiamond(gridItem);
                         return true;
                     }
 
@@ -107,18 +104,32 @@ public partial class RockfordController : BaseGridObjectController
 
                 case ItemType.Key:
                     {
-                        KeyController keyController = (KeyController)gridItem;
-                        RockfordStatusBag.CollectedKeys.Add(keyController.keyColor);
-
-                        mainController.RemoveGridItem(gridItem.GridPosition);
-                        mainController.PlayAudio("KeyAudio");
+                        CollectKey(gridItem);
                         return true;
                     }
             }
         }
         return true;
     }
-    
+
+    private void CollectKey(BaseGridObjectController gridItem)
+    {
+        KeyController keyController = (KeyController)gridItem;
+        RockfordStatusBag.CollectedKeys.Add(keyController.keyColor);
+
+        mainController.RemoveGridItem(gridItem.GridPosition);
+        mainController.PlayAudio("KeyAudio");
+
+    }
+
+    private void CollectDiamond(BaseGridObjectController gridItem)
+    {
+        mainController.RemoveGridItem(gridItem.GridPosition);
+        mainController.PlayAudio("DiamondCollectAudio");
+
+        RockfordStatusBag.Score += 10;
+    }
+
     public void RockfordFireAction(Vector2I position, MoveDirection direction)
     {
         BaseGridObjectController gridItem = null;
@@ -141,10 +152,11 @@ public partial class RockfordController : BaseGridObjectController
         }
         else if (gridItem.Type == ItemType.Diamond)
         {
-            mainController.RemoveGridItem(gridItem.GridPosition);
-            mainController.PlayAudio("DiamondCollectAudio");
-
-            RockfordStatusBag.Score += 10;
+            CollectDiamond(gridItem);
+        }
+        else if (gridItem.Type == ItemType.Key)
+        {
+            CollectKey(gridItem);
         }
     }
 

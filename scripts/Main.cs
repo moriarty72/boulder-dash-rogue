@@ -226,6 +226,8 @@ public partial class Main : Node
                     GetNode<CanvasLayer>("Shader").Visible = true;
 
                     Fade(0, 0.8, () => gameState = GameState.gsTitle);
+
+                    PlayAudio("MainTheme");
                     break;
                 }
 
@@ -254,6 +256,8 @@ public partial class Main : Node
                     GetNode<Node2D>("Game").Visible = true;
                     GetNode<CanvasLayer>("HUD").Visible = true;
 
+                    StopAudio("MainTheme");
+
                     if (UseTestLevel)
                         InitTestLevel();
                     else
@@ -262,6 +266,8 @@ public partial class Main : Node
                     RockfordStatusBag.Reset();
                     UpdateHUD();
 
+                    PlayAudio("ExplosionAudio");
+
                     Fade(0, 1.0, () => gameState = GameState.gsPlay);
 
                     break;
@@ -269,6 +275,7 @@ public partial class Main : Node
 
             case GameState.gsPlay:
                 {
+                    RockfordStatusBag.Update(delta);
                     dungeonRoom.ProcessGameObjects(delta);
                     UpdateHUD();
                     break;
