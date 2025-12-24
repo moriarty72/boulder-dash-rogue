@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://b70onn202o232"]
+[gd_scene load_steps=35 format=3 uid="uid://b70onn202o232"]
 
 [ext_resource type="Script" uid="uid://bn5mtotml51bv" path="res://scripts/Main.cs" id="1_o5qli"]
 [ext_resource type="AudioStream" uid="uid://0fodhcl5ss8k" path="res://assets/audio/exploded.ogg" id="2_0wfyh"]
@@ -82,6 +82,14 @@ animations = [{
 
 [sub_resource type="LabelSettings" id="LabelSettings_trceg"]
 font_size = 92
+
+[sub_resource type="Theme" id="Theme_gqmmt"]
+default_font = ExtResource("10_choun")
+default_font_size = 40
+
+[sub_resource type="Theme" id="Theme_yc10j"]
+default_font = ExtResource("10_choun")
+default_font_size = 40
 
 [sub_resource type="LabelSettings" id="LabelSettings_a8y0u"]
 font = ExtResource("10_choun")
@@ -195,18 +203,22 @@ Dungeon"
 label_settings = SubResource("LabelSettings_trceg")
 horizontal_alignment = 1
 
-[node name="PressFire" type="Label" parent="Title"]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -208.0
-offset_bottom = -186.0
-grow_horizontal = 2
-grow_vertical = 0
-text = "Press fire to start"
-label_settings = SubResource("LabelSettings_a8y0u")
-horizontal_alignment = 1
+[node name="StartMenu" type="HBoxContainer" parent="Title"]
+offset_top = 555.0
+offset_right = 1282.0
+offset_bottom = 589.0
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="Classic" type="Label" parent="Title/StartMenu"]
+layout_mode = 2
+theme = SubResource("Theme_gqmmt")
+text = "start classic"
+
+[node name="Dungeon" type="Label" parent="Title/StartMenu"]
+layout_mode = 2
+theme = SubResource("Theme_yc10j")
+text = "start dungeon"
 
 [node name="Credits" type="Label" parent="Title"]
 anchors_preset = 12
@@ -327,9 +339,10 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Shader" type="CanvasLayer" parent="."]
+visible = false
 
 [node name="CRT" type="ColorRect" parent="Shader"]
 material = SubResource("ShaderMaterial_trceg")
-offset_top = 6.0
+offset_top = 3.0
 offset_right = 1279.0
-offset_bottom = 766.0
+offset_bottom = 763.0

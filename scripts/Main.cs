@@ -68,6 +68,12 @@ public partial class Main : Node
         gsGameOverPressFire
     }
 
+    private enum GameMode
+    {
+        gmClassic,
+        gmDungeon
+    }
+
     private UserEvent currentUserEvent = UserEvent.ueNone;
 
     private Queue<UserEvent> eventQueue = new Queue<UserEvent>();
@@ -98,18 +104,26 @@ public partial class Main : Node
     public int maxRoomHeightSize;
 
     private DungeonLevel dungeonLevel;
-    private DungeonRoom dungeonRoom;
+    private DungeonRoom dungeonRoom = null;
     private DungeonRoomConnection roomConnection;
     private DungeonRoom.Connection rommConnectionSide;
     private int playerKeyLevel = 0;
 
+    private ClassicLevel classicLevel = null;
+
     // public DungeonRoom CurrentRoom { get { return dungeonRoom; } }
 
     private Timer gameOverTimer;
+    private Timer menuGameSelectionTimer;
     private GameState postFadeState;
     private Tween fadeTween;
 
     private ChangeRoomContext changeRoomContext;
+
+    private GameMode currentGameMode = GameMode.gmClassic;
+
+    private const int CLASSIC_LEVEL_WIDTH = 40;
+    private const int CLASSIC_LEVEL_HEIGHT = 22;
 
     public override void _Ready()
     {
@@ -128,6 +142,13 @@ public partial class Main : Node
 
         dungeonRoom = dungeonLevel.StartingRoom;
         dungeonRoom.Activate(this, DungeonRoom.Connection.Max);
+    }
+
+    private void InitiaizeClassic()
+    {
+        classicLevel = new ClassicLevel(CLASSIC_LEVEL_WIDTH, CLASSIC_LEVEL_HEIGHT);
+        classicLevel.SetMainController(this);
+        classicLevel.Build();
     }
 
     private void UpdateHUD()
@@ -163,8 +184,17 @@ public partial class Main : Node
         Camera2D camera2D = GetNode<Camera2D>("Game/Camera2D");
 
         camera2D.LimitTop = camera2D.LimitLeft = 0;
-        camera2D.LimitRight = dungeonRoom.WidthSize * Global.SPRITE_WIDTH;
-        camera2D.LimitBottom = dungeonRoom.HeightSize * Global.SPRITE_HEIGHT;
+
+        if (currentGameMode == GameMode.gmClassic)
+        {
+            camera2D.LimitRight = classicLevel.WidthSize * Global.SPRITE_WIDTH;
+            camera2D.LimitBottom = classicLevel.HeightSize * Global.SPRITE_HEIGHT;
+        }
+        else
+        {
+            camera2D.LimitRight = dungeonRoom.WidthSize * Global.SPRITE_WIDTH;
+            camera2D.LimitBottom = dungeonRoom.HeightSize * Global.SPRITE_HEIGHT;
+        }
 
         RemoteTransform2D remoteTransform2D = new()
         {
@@ -185,7 +215,7 @@ public partial class Main : Node
 
     public void SpawnExplosion(Vector2I position, bool isRockfordDead)
     {
-        bool rockfordKilled = dungeonRoom.SpawnExplosion(position);
+        bool rockfordKilled = (currentGameMode == GameMode.gmClassic) ? classicLevel.SpawnExplosion(position) : dungeonRoom.SpawnExplosion(position);
 
         if (isRockfordDead || rockfordKilled)
             gameState = GameState.gsRockfordDead;
@@ -216,6 +246,49 @@ public partial class Main : Node
 
     private void GameLoopManagement(double delta)
     {
+        void toggleStartModeMenu(bool classicChoosed)
+        {
+            if (classicChoosed)
+            {
+                currentGameMode = GameMode.gmClassic;
+                GetNode<Label>("Title/StartMenu/Classic").AddThemeColorOverride("font_color", new Color("483AAA"));
+                GetNode<Label>("Title/StartMenu/Dungeon").AddThemeColorOverride("font_color", new Color("FFFFFF"));
+            }
+            else
+            {
+                currentGameMode = GameMode.gmDungeon;
+                GetNode<Label>("Title/StartMenu/Classic").AddThemeColorOverride("font_color", new Color("FFFFFF"));
+                GetNode<Label>("Title/StartMenu/Dungeon").AddThemeColorOverride("font_color", new Color("483AAA"));
+            }
+        }
+
+        void InitializeLevel()
+        {
+            if (currentGameMode == GameMode.gmClassic)
+                InitiaizeClassic();
+            else
+                InitializeDungeon();
+        }
+
+        void ProcessLevel(double delta)
+        {
+            if (currentGameMode == GameMode.gmClassic)
+                classicLevel.ProcessGameObjects(delta);
+            else
+                dungeonRoom.ProcessGameObjects(delta);
+        }
+
+        void ShutdownLevel()
+        {
+            if (currentGameMode == GameMode.gmClassic)
+                classicLevel.Shutdown();
+            else
+            {
+                dungeonRoom.Shutdown();
+                dungeonLevel = null;
+            }
+        }
+
         switch (gameState)
         {
             case GameState.gsBoot:
@@ -226,6 +299,8 @@ public partial class Main : Node
                     GetNode<CanvasLayer>("Shader").Visible = true;
 
                     Fade(0, 0.8, () => gameState = GameState.gsTitle);
+
+                    toggleStartModeMenu(true);
 
                     PlayAudio("MainTheme");
                     break;
@@ -239,7 +314,11 @@ public partial class Main : Node
             case GameState.gsTitle:
                 {
                     UserEvent userEvent = GetInputEvent(delta);
-                    if (userEvent == UserEvent.ueFire)
+                    if ((userEvent == UserEvent.ueLeft) || (userEvent == UserEvent.ueRight))
+                    {
+                        toggleStartModeMenu(userEvent == UserEvent.ueLeft);
+                    }
+                    else if (userEvent == UserEvent.ueFire)
                     {
                         Fade(1, 0.8, () =>
                         {
@@ -261,7 +340,7 @@ public partial class Main : Node
                     if (UseTestLevel)
                         InitTestLevel();
                     else
-                        InitializeDungeon();
+                        InitializeLevel();
 
                     RockfordStatusBag.Reset();
                     UpdateHUD();
@@ -276,7 +355,7 @@ public partial class Main : Node
             case GameState.gsPlay:
                 {
                     RockfordStatusBag.Update(delta);
-                    dungeonRoom.ProcessGameObjects(delta);
+                    ProcessLevel(delta);
                     UpdateHUD();
                     break;
                 }
@@ -313,7 +392,7 @@ public partial class Main : Node
                     if (gameOverTimer.IsElapsed(delta))
                         gameState = GameState.gsGameOverPressFire;
 
-                    dungeonRoom.ProcessGameObjects(delta);
+                    ProcessLevel(delta);
                     UpdateHUD();
 
                     break;
@@ -326,9 +405,7 @@ public partial class Main : Node
                     {
                         Fade(1, 0.5, () =>
                         {
-                            dungeonRoom.Shutdown();
-
-                            dungeonLevel = null;
+                            ShutdownLevel();
                             gameOverTimer = null;
 
                             gameState = GameState.gsBoot;
@@ -411,26 +488,35 @@ public partial class Main : Node
     #region Room functions
     public BaseGridObjectController GetGridItem(int x, int y)
     {
-        return dungeonRoom.GetGridItem(x, y);
+        return (currentGameMode == GameMode.gmClassic) ? classicLevel.GetGridItem(x, y) : dungeonRoom.GetGridItem(x, y);
     }
 
     public void ReplaceGridItem(int x, int y, ItemType newItemType)
     {
-        dungeonRoom.ReplaceGridItem(x, y, newItemType);
+        if (currentGameMode == GameMode.gmClassic)
+            classicLevel.ReplaceGridItem(x, y, newItemType);
+        else
+            dungeonRoom.ReplaceGridItem(x, y, newItemType);
     }
     public void SwapGridItems(Vector2I prevPosition, Vector2I newPosition, bool replaceNext)
     {
-        dungeonRoom.SwapGridItems(prevPosition, newPosition, replaceNext);
+        if (currentGameMode == GameMode.gmClassic)
+            classicLevel.SwapGridItems(prevPosition, newPosition, replaceNext);
+        else
+            dungeonRoom.SwapGridItems(prevPosition, newPosition, replaceNext);
     }
 
     public void RemoveGridItem(Vector2I position)
     {
-        dungeonRoom.RemoveGridItem(position);
+        if (currentGameMode == GameMode.gmClassic)
+            classicLevel.RemoveGridItem(position);
+        else
+            dungeonRoom.RemoveGridItem(position);
     }
 
     public Vector2I GetRockfordPosition()
     {
-        return dungeonRoom.GetRockfordPosition();
+        return (currentGameMode == GameMode.gmClassic) ? classicLevel.GetRockfordPosition() : dungeonRoom.GetRockfordPosition();
     }
 
     public void ChangeRoom(DungeonRoomConnection dungeonRoomConnection, DungeonRoom.Connection connectionSide)
