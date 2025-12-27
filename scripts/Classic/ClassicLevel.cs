@@ -6,7 +6,7 @@ public class ClassicLevel : LevelGrid
     private int currentLevel = 0;
 
     private List<BaseGridObjectController> levelMapObjects = null;
-    private LevelMaps.LevelSettings currentLevelSettings;
+    private LevelSettings currentLevelSettings;
 
     public ClassicLevel(int widthSize, int heightSize) : base(widthSize, heightSize)
     {
@@ -82,6 +82,8 @@ public class ClassicLevel : LevelGrid
         currentLevelSettings = LevelMaps.GetLevelSettings(level);
         levelMapObjects = new List<BaseGridObjectController>(WidthSize * HeightSize);
 
+        RockfordStatusBag.Initialize(currentLevelSettings);
+
         for (int x = 0; x < WidthSize; x++)
         {
             for (int y = 0; y < HeightSize; y++)
@@ -100,5 +102,12 @@ public class ClassicLevel : LevelGrid
         }
 
         RemoveAllGridObjects();
+    }
+
+    public override void ProcessGameObjects(double delta)
+    {
+        base.ProcessGameObjects(delta);
+
+
     }
 }

@@ -127,7 +127,7 @@ public partial class RockfordController : BaseGridObjectController
         mainController.RemoveGridItem(gridItem.GridPosition);
         mainController.PlayAudio("DiamondCollectAudio");
 
-        RockfordStatusBag.Score += 10;
+        RockfordStatusBag.CollectDiamond();
     }
 
     public void RockfordFireAction(Vector2I position, MoveDirection direction)

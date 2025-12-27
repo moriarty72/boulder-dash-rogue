@@ -190,7 +190,7 @@ public class LevelGrid(int widthSize, int heightSize)
         return false;
     }
 
-    public void ProcessGameObjects(double delta)
+    public virtual void ProcessGameObjects(double delta)
     {
         List<BaseGridObjectController> enemies = roomMapObjects.FindAll(obj => (obj != null) && ((obj.Type == ItemType.EnemyButterfly) || (obj.Type == ItemType.EnemySquare)));
         if (enemies.Count > 0)

@@ -2,15 +2,6 @@ using System;
 
 public static class LevelMaps
 {
-    public class LevelSettings
-    {
-        public int diamondsNeeded;
-        public int diamondPoints;
-        public int diamondExtraPoints;
-        public int caveTime;
-        public int amoebaGrowTime;
-    }
-
     private static string[] maps = [
         """
         WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW

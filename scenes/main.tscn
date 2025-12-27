@@ -330,21 +330,36 @@ layout_mode = 2
 theme = SubResource("Theme_vxglm")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_2f3dj")
 
-[node name="DiamonCount" type="Label" parent="HUD/InfoContainer"]
+[node name="LevelDone" type="HBoxContainer" parent="HUD/InfoContainer"]
+layout_mode = 2
+
+[node name="Diamond" type="TextureRect" parent="HUD/InfoContainer/LevelDone"]
+layout_mode = 2
+texture = ExtResource("15_yc10j")
+
+[node name="Diamond2" type="TextureRect" parent="HUD/InfoContainer/LevelDone"]
+layout_mode = 2
+texture = ExtResource("15_yc10j")
+
+[node name="DiamondNeeded" type="Label" parent="HUD/InfoContainer"]
+custom_minimum_size = Vector2(132, 0)
 layout_mode = 2
 theme = SubResource("Theme_jscy8")
 theme_override_colors/font_color = Color(0.929412, 0.952941, 0.635294, 1)
 text = "00"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Diamond" type="TextureRect" parent="HUD/InfoContainer"]
 layout_mode = 2
 texture = ExtResource("15_yc10j")
 
-[node name="DiamondNeeded" type="Label" parent="HUD/InfoContainer"]
+[node name="DiamondPoint" type="Label" parent="HUD/InfoContainer"]
+custom_minimum_size = Vector2(132, 0)
 layout_mode = 2
 theme = SubResource("Theme_pm3ni")
 text = "00"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Sparcer2" type="Panel" parent="HUD/InfoContainer"]
@@ -354,10 +369,12 @@ theme = SubResource("Theme_2f3dj")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_yq6so")
 
 [node name="DiamondCollected" type="Label" parent="HUD/InfoContainer"]
+custom_minimum_size = Vector2(132, 0)
 layout_mode = 2
 theme = SubResource("Theme_y6deb")
 theme_override_colors/font_color = Color(0.929412, 0.952941, 0.635294, 1)
 text = "00"
+horizontal_alignment = 1
 
 [node name="Sparcer3" type="Panel" parent="HUD/InfoContainer"]
 custom_minimum_size = Vector2(64, 0)
@@ -365,13 +382,15 @@ layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_yc10j")
 
 [node name="Timer" type="Label" parent="HUD/InfoContainer"]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme = SubResource("Theme_og1vs")
 text = "000"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Sparcer4" type="Panel" parent="HUD/InfoContainer"]
-custom_minimum_size = Vector2(64, 0)
+custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_jscy8")
 

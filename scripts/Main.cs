@@ -342,7 +342,6 @@ public partial class Main : Node
                     else
                         InitializeLevel();
 
-                    RockfordStatusBag.Reset();
                     UpdateHUD();
 
                     PlayAudio("ExplosionAudio");

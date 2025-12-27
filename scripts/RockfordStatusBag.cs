@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading;
+using Godot;
 
 public static class RockfordStatusBag
 {
@@ -9,11 +10,14 @@ public static class RockfordStatusBag
     public static int TimeLeft;
     public static List<DoorController.Color> CollectedKeys = [];
 
-    public static int TotalDiamonds;
+    public static int DiamondsNeeded;
+    public static int DiamondsPoint;
     public static int DiamondCollected;
 
     private static double elapsed = 0.0;
-    private static int secondsElapsed = 0;
+    private static LevelSettings currentLevelSettings;
+
+    public static bool LevelCompleted;
 
     public static void Update(double delta)
     {
@@ -21,21 +25,33 @@ public static class RockfordStatusBag
         if (elapsed >= 1.0)
         {
             elapsed = 0.0;
-            secondsElapsed++;
-
-            TimeLeft -= secondsElapsed;
+            TimeLeft -= 1;
         }
     }
 
-    public static void Reset()
+    public static void Initialize(LevelSettings levelSettings)
     {
+        currentLevelSettings = levelSettings;
+
         Score = 0;
-        TotalDiamonds = 0;
+        DiamondsNeeded = levelSettings.diamondsNeeded;
+        DiamondsPoint = levelSettings.diamondPoints;
         DiamondCollected = 0;
+        TimeLeft =  levelSettings.caveTime;
+
+        LevelCompleted = false;
 
         elapsed = 0.0;
-        secondsElapsed = 0;
-
+        
         CollectedKeys = [];
+    }
+
+    public static void CollectDiamond()
+    {
+        LevelCompleted = DiamondCollected > currentLevelSettings.diamondsNeeded;
+
+        DiamondCollected++;
+        DiamondsPoint = LevelCompleted ? currentLevelSettings.diamondExtraPoints : currentLevelSettings.diamondPoints;
+        Score += DiamondsPoint;
     }
 }
