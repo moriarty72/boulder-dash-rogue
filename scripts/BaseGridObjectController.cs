@@ -9,6 +9,7 @@ public enum ItemType
     MetalWall,
     Rock,
     Door,
+    ExitDoor,
     Key,
     Diamond,
     Explosion,

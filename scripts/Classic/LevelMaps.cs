@@ -35,7 +35,7 @@ public static class LevelMaps
 
     public static string GetLevelMap(int level)
     {
-        return maps[level].Replace("\r\n", "");
+        return maps[level].Replace("\r", "").Replace("\n", "");
     }
 
     public static LevelSettings GetLevelSettings(int level)

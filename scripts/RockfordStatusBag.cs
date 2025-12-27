@@ -48,9 +48,9 @@ public static class RockfordStatusBag
 
     public static void CollectDiamond()
     {
-        LevelCompleted = DiamondCollected > currentLevelSettings.diamondsNeeded;
-
         DiamondCollected++;
+        
+        LevelCompleted = DiamondCollected >= currentLevelSettings.diamondsNeeded;
         DiamondsPoint = LevelCompleted ? currentLevelSettings.diamondExtraPoints : currentLevelSettings.diamondPoints;
         Score += DiamondsPoint;
     }

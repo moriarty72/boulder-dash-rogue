@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Godot;
 
 public class ClassicLevel : LevelGrid
 {
@@ -7,6 +8,8 @@ public class ClassicLevel : LevelGrid
 
     private List<BaseGridObjectController> levelMapObjects = null;
     private LevelSettings currentLevelSettings;
+    private Vector2I exitPosition;
+    private bool exitUnlocked;
 
     public ClassicLevel(int widthSize, int heightSize) : base(widthSize, heightSize)
     {
@@ -57,6 +60,7 @@ public class ClassicLevel : LevelGrid
 
                 case 'P':
                     {
+                        exitPosition = new(x, y);
                         AddGridItem<MetalWall, BaseGridObjectController>(PackedSceneManager.MetalWallScene, ItemType.MetalWall, new(x * Global.SPRITE_WIDTH, y * Global.SPRITE_HEIGHT), new(x, y));
                         break;
                     }
@@ -82,6 +86,8 @@ public class ClassicLevel : LevelGrid
         currentLevelSettings = LevelMaps.GetLevelSettings(level);
         levelMapObjects = new List<BaseGridObjectController>(WidthSize * HeightSize);
 
+        exitUnlocked = false;
+
         RockfordStatusBag.Initialize(currentLevelSettings);
 
         for (int x = 0; x < WidthSize; x++)
@@ -93,13 +99,19 @@ public class ClassicLevel : LevelGrid
         }
     }
 
+    private void UnlockExit()
+    {
+        mainController.PlayAudio("KeyAudio");
+        
+        exitUnlocked = true;
+        RemoveGridItem(exitPosition);
+        AddGridItem<ExitDoor, BaseGridObjectController>(PackedSceneManager.ExitDoorScene, ItemType.ExitDoor, new(exitPosition.X * Global.SPRITE_WIDTH, exitPosition.Y * Global.SPRITE_HEIGHT), exitPosition);
+    }
+
     public void Shutdown()
     {
-        if (rockfordObject != null)
-        {
-            rockfordObject.Dead();
-            rockfordObject = null;
-        }
+        rockfordObject?.Dead();
+        rockfordObject = null;
 
         RemoveAllGridObjects();
     }
@@ -107,7 +119,7 @@ public class ClassicLevel : LevelGrid
     public override void ProcessGameObjects(double delta)
     {
         base.ProcessGameObjects(delta);
-
-
+        if (RockfordStatusBag.LevelCompleted && !exitUnlocked)
+            UnlockExit();
     }
 }

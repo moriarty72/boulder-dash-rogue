@@ -28,10 +28,10 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 2.0,
 "texture": ExtResource("1_uvdjg")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": ExtResource("2_83dcw")
 }],
 "loop": true,
@@ -94,6 +94,7 @@ texture_filter = 1
 position = Vector2(32, 32)
 sprite_frames = SubResource("SpriteFrames_la1wf")
 animation = &"Brown"
+frame_progress = 0.439456
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(32, 31.5)

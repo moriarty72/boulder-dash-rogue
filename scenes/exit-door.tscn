@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://bwj70afxx82uw"]
+
+[ext_resource type="Texture2D" uid="uid://dna13gfijq6eb" path="res://assets/door-locked.png" id="1_e6ly1"]
+[ext_resource type="Script" uid="uid://fkdsvfucs8em" path="res://scripts/ExitDoor.cs" id="1_ejqvq"]
+[ext_resource type="Texture2D" uid="uid://wcxr5bbmldhf" path="res://assets/door-opened.png" id="2_ejqvq"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rbktu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_e6ly1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ejqvq")
+}],
+"loop": true,
+"name": &"door",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ejqvq"]
+size = Vector2(64, 63)
+
+[node name="Exit-door" type="Area2D"]
+script = ExtResource("1_ejqvq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(32, 32)
+sprite_frames = SubResource("SpriteFrames_rbktu")
+animation = &"door"
+autoplay = "door"
+frame = 1
+frame_progress = 0.932479
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(32, 31.5)
+shape = SubResource("RectangleShape2D_ejqvq")
