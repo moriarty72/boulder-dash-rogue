@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 public class ClassicLevel : LevelGrid
@@ -5,10 +6,11 @@ public class ClassicLevel : LevelGrid
     private int currentLevel = 0;
 
     private List<BaseGridObjectController> levelMapObjects = null;
+    private LevelMaps.LevelSettings currentLevelSettings;
 
     public ClassicLevel(int widthSize, int heightSize) : base(widthSize, heightSize)
     {
-        
+
     }
 
     public void Build()
@@ -21,8 +23,10 @@ public class ClassicLevel : LevelGrid
     {
         void spawMapEntity(string levelMap, int x, int y)
         {
-            int index = y * HeightSize + x;
+            int index = y * WidthSize + x;
             char item = levelMap[index];
+
+            Console.Write(item);
 
             switch (item)
             {
@@ -74,7 +78,8 @@ public class ClassicLevel : LevelGrid
             }
         }
 
-        string levelMap = LevelMaps.Levels[level];
+        string levelMap = LevelMaps.GetLevelMap(level);
+        currentLevelSettings = LevelMaps.GetLevelSettings(level);
         levelMapObjects = new List<BaseGridObjectController>(WidthSize * HeightSize);
 
         for (int x = 0; x < WidthSize; x++)
@@ -84,11 +89,16 @@ public class ClassicLevel : LevelGrid
                 spawMapEntity(levelMap, x, y);
             }
         }
-
     }
 
     public void Shutdown()
     {
+        if (rockfordObject != null)
+        {
+            rockfordObject.Dead();
+            rockfordObject = null;
+        }
 
+        RemoveAllGridObjects();
     }
 }

@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://b70onn202o232"]
+[gd_scene load_steps=47 format=3 uid="uid://b70onn202o232"]
 
 [ext_resource type="Script" uid="uid://bn5mtotml51bv" path="res://scripts/Main.cs" id="1_o5qli"]
 [ext_resource type="AudioStream" uid="uid://0fodhcl5ss8k" path="res://assets/audio/exploded.ogg" id="2_0wfyh"]
@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://cfqe8b1somurl" path="res://assets/key-blue.png" id="14_0ld40"]
 [ext_resource type="Shader" uid="uid://c5lqv3jyyqc6i" path="res://shaders/crt.gdshader" id="14_a8y0u"]
 [ext_resource type="Texture2D" uid="uid://bvhlt7ghm08be" path="res://assets/key-green.png" id="15_gqmmt"]
+[ext_resource type="Texture2D" uid="uid://b7yfkm82a2c4s" path="res://assets/diamond-bw.png" id="15_yc10j"]
 [ext_resource type="Texture2D" uid="uid://c8qckcnae35tb" path="res://assets/key-red.png" id="16_yc10j"]
 [ext_resource type="Texture2D" uid="uid://c40estub5o8kw" path="res://assets/key-silver.png" id="17_jscy8"]
 [ext_resource type="Texture2D" uid="uid://bt45qt38sxdjs" path="res://assets/key-yellow.png" id="18_pm3ni"]
@@ -95,6 +96,38 @@ default_font_size = 40
 font = ExtResource("10_choun")
 font_size = 27
 
+[sub_resource type="Theme" id="Theme_2wyq8"]
+default_font = ExtResource("10_choun")
+default_font_size = 64
+
+[sub_resource type="Theme" id="Theme_vxglm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2f3dj"]
+
+[sub_resource type="Theme" id="Theme_jscy8"]
+default_font = ExtResource("10_choun")
+default_font_size = 64
+
+[sub_resource type="Theme" id="Theme_pm3ni"]
+default_font = ExtResource("10_choun")
+default_font_size = 64
+
+[sub_resource type="Theme" id="Theme_2f3dj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yq6so"]
+
+[sub_resource type="Theme" id="Theme_y6deb"]
+default_font = ExtResource("10_choun")
+default_font_size = 64
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yc10j"]
+
+[sub_resource type="Theme" id="Theme_og1vs"]
+default_font = ExtResource("10_choun")
+default_font_size = 64
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jscy8"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_trceg"]
 shader = ExtResource("14_a8y0u")
 shader_parameter/scanline_color = Color(0, 0, 0, 1)
@@ -167,6 +200,7 @@ stream = ExtResource("9_85g3d")
 attenuation = 0.00728931
 
 [node name="Title" type="CanvasLayer" parent="."]
+visible = false
 
 [node name="Background" type="ColorRect" parent="Title"]
 offset_right = 1276.0
@@ -252,19 +286,7 @@ label_settings = SubResource("LabelSettings_a8y0u")
 horizontal_alignment = 1
 
 [node name="HUD" type="CanvasLayer" parent="."]
-visible = false
 script = ExtResource("10_ya4ey")
-
-[node name="ScoreLabel" type="Label" parent="HUD"]
-offset_left = 10.0
-offset_top = 5.0
-offset_right = 354.0
-offset_bottom = 56.0
-theme_override_colors/font_color = Color(1, 1, 0.988235, 1)
-theme_override_colors/font_shadow_color = Color(0.29219, 0.29219, 0.29219, 1)
-theme_override_fonts/font = ExtResource("10_choun")
-theme_override_font_sizes/font_size = 64
-text = "SCORE:"
 
 [node name="GameOverLabel" type="Label" parent="HUD"]
 anchors_preset = 14
@@ -297,32 +319,98 @@ text = "Press fire
 "
 horizontal_alignment = 1
 
+[node name="InfoContainer" type="HBoxContainer" parent="HUD"]
+offset_right = 910.0
+offset_bottom = 69.0
+theme = SubResource("Theme_2wyq8")
+
+[node name="Sparcer" type="Panel" parent="HUD/InfoContainer"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme = SubResource("Theme_vxglm")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_2f3dj")
+
+[node name="DiamonCount" type="Label" parent="HUD/InfoContainer"]
+layout_mode = 2
+theme = SubResource("Theme_jscy8")
+theme_override_colors/font_color = Color(0.929412, 0.952941, 0.635294, 1)
+text = "00"
+vertical_alignment = 1
+
+[node name="Diamond" type="TextureRect" parent="HUD/InfoContainer"]
+layout_mode = 2
+texture = ExtResource("15_yc10j")
+
+[node name="DiamondNeeded" type="Label" parent="HUD/InfoContainer"]
+layout_mode = 2
+theme = SubResource("Theme_pm3ni")
+text = "00"
+vertical_alignment = 1
+
+[node name="Sparcer2" type="Panel" parent="HUD/InfoContainer"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme = SubResource("Theme_2f3dj")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_yq6so")
+
+[node name="DiamondCollected" type="Label" parent="HUD/InfoContainer"]
+layout_mode = 2
+theme = SubResource("Theme_y6deb")
+theme_override_colors/font_color = Color(0.929412, 0.952941, 0.635294, 1)
+text = "00"
+
+[node name="Sparcer3" type="Panel" parent="HUD/InfoContainer"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_yc10j")
+
+[node name="Timer" type="Label" parent="HUD/InfoContainer"]
+layout_mode = 2
+theme = SubResource("Theme_og1vs")
+text = "000"
+vertical_alignment = 1
+
+[node name="Sparcer4" type="Panel" parent="HUD/InfoContainer"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_jscy8")
+
+[node name="Score" type="Label" parent="HUD/InfoContainer"]
+layout_mode = 2
+text = "000000"
+
 [node name="KeyContainer" type="HBoxContainer" parent="HUD"]
 clip_contents = true
-offset_left = 943.0
-offset_right = 1279.0
-offset_bottom = 64.0
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -336.0
+offset_top = -64.0
+grow_horizontal = 0
+grow_vertical = 0
 alignment = 2
 
-[node name="Blue" type="TextureRect" parent="HUD/KeyContainer"]
+[node name="Yellow" type="TextureRect" parent="HUD/KeyContainer"]
 layout_mode = 2
-texture = ExtResource("14_0ld40")
-
-[node name="Green" type="TextureRect" parent="HUD/KeyContainer"]
-layout_mode = 2
-texture = ExtResource("15_gqmmt")
-
-[node name="Red" type="TextureRect" parent="HUD/KeyContainer"]
-layout_mode = 2
-texture = ExtResource("16_yc10j")
+texture = ExtResource("18_pm3ni")
 
 [node name="Silver" type="TextureRect" parent="HUD/KeyContainer"]
 layout_mode = 2
 texture = ExtResource("17_jscy8")
 
-[node name="Yellow" type="TextureRect" parent="HUD/KeyContainer"]
+[node name="Red" type="TextureRect" parent="HUD/KeyContainer"]
 layout_mode = 2
-texture = ExtResource("18_pm3ni")
+texture = ExtResource("16_yc10j")
+
+[node name="Green" type="TextureRect" parent="HUD/KeyContainer"]
+layout_mode = 2
+texture = ExtResource("15_gqmmt")
+
+[node name="Blue" type="TextureRect" parent="HUD/KeyContainer"]
+layout_mode = 2
+texture = ExtResource("14_0ld40")
 
 [node name="Overlay" type="CanvasLayer" parent="."]
 visible = false

@@ -1,6 +1,17 @@
+using System;
+
 public static class LevelMaps
 {
-    public static string[] Levels = [
+    public class LevelSettings
+    {
+        public int diamondsNeeded;
+        public int diamondPoints;
+        public int diamondExtraPoints;
+        public int caveTime;
+        public int amoebaGrowTime;
+    }
+
+    private static string[] maps = [
         """
         WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
         W...... ..d.r .....r.r....... ....r....W
@@ -26,4 +37,23 @@ public static class LevelMaps
         WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
         """
     ];
+
+    private static LevelSettings[] settings = [
+        new () {amoebaGrowTime = 10, caveTime = 150, diamondExtraPoints=15, diamondPoints= 10, diamondsNeeded = 12}
+    ];
+
+    public static string GetLevelMap(int level)
+    {
+        return maps[level].Replace("\r\n", "");
+    }
+
+    public static LevelSettings GetLevelSettings(int level)
+    {
+        return settings[level];
+    }
+
+    public static LevelSettings GenerateSettings(Random rnd)
+    {
+        return null;
+    }
 }

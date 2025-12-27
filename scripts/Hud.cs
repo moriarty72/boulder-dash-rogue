@@ -7,7 +7,7 @@ public partial class Hud : CanvasLayer
 {
     public void Update()
     {
-        GetNode<Label>("ScoreLabel").Text = "Score: " + RockfordStatusBag.Score;
+        GetNode<Label>("InfoContainer/Score").Text = RockfordStatusBag.Score.ToString("000000");
 
         string[] keysName = ["Blue", "Green", "Red", "Silver", "Yellow"];
         keysName.ToList().ForEach(keyColor =>
