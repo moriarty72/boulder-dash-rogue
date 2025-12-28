@@ -4,7 +4,7 @@ using Godot;
 
 public class ClassicLevel : LevelGrid
 {
-    private int currentLevel = 0;
+    private int currentLevel = 2;
 
     private List<BaseGridObjectController> levelMapObjects = null;
     private LevelSettings currentLevelSettings;
@@ -18,11 +18,10 @@ public class ClassicLevel : LevelGrid
 
     public void Build()
     {
-        InitilizeLevelGrid();
         InitializeLevel(currentLevel);
     }
 
-    private void InitializeLevel(int level)
+    private void InitializeLevel(int level, bool resetScore = true)
     {
         void spawMapEntity(string levelMap, int x, int y)
         {
@@ -34,9 +33,14 @@ public class ClassicLevel : LevelGrid
             switch (item)
             {
                 case 'W':
-                case 'w':
                     {
                         AddGridItem<MetalWall, BaseGridObjectController>(PackedSceneManager.MetalWallScene, ItemType.MetalWall, new(x * Global.SPRITE_WIDTH, y * Global.SPRITE_HEIGHT), new(x, y));
+                        break;
+                    }
+
+                case 'w':
+                    {
+                        AddGridItem<StoneWall, BaseGridObjectController>(PackedSceneManager.StoneWallScene, ItemType.StoneWall, new(x * Global.SPRITE_WIDTH, y * Global.SPRITE_HEIGHT), new(x, y));
                         break;
                     }
 
@@ -72,6 +76,18 @@ public class ClassicLevel : LevelGrid
                         break;
                     }
 
+                case 'q':
+                    {
+                        AddGridItem<EnemySquare, EnemySquareController>(PackedSceneManager.EnemySquareScene, ItemType.EnemySquare, new(x * Global.SPRITE_WIDTH, x * Global.SPRITE_HEIGHT), new(x, y));
+                        break;
+                    }
+
+                case 'B':
+                    {
+                        AddGridItem<EnemyButterfly, EnemySquareController>(PackedSceneManager.EnemyButterflyScene, ItemType.EnemyButterfly, new(x * Global.SPRITE_WIDTH, x * Global.SPRITE_HEIGHT), new(x, y));
+                        break;
+                    }
+
                 case ' ':
                 default:
                     {
@@ -82,13 +98,15 @@ public class ClassicLevel : LevelGrid
             }
         }
 
+        InitilizeLevelGrid();
+
         string levelMap = LevelMaps.GetLevelMap(level);
         currentLevelSettings = LevelMaps.GetLevelSettings(level);
         levelMapObjects = new List<BaseGridObjectController>(WidthSize * HeightSize);
 
         exitUnlocked = false;
 
-        RockfordStatusBag.Initialize(currentLevelSettings);
+        RockfordStatusBag.Initialize(currentLevelSettings, resetScore);
 
         for (int x = 0; x < WidthSize; x++)
         {
@@ -102,10 +120,15 @@ public class ClassicLevel : LevelGrid
     private void UnlockExit()
     {
         mainController.PlayAudio("KeyAudio");
-        
+
         exitUnlocked = true;
         RemoveGridItem(exitPosition);
         AddGridItem<ExitDoor, BaseGridObjectController>(PackedSceneManager.ExitDoorScene, ItemType.ExitDoor, new(exitPosition.X * Global.SPRITE_WIDTH, exitPosition.Y * Global.SPRITE_HEIGHT), exitPosition);
+    }
+    public void NextLevel()
+    {
+        Shutdown();
+        InitializeLevel(++currentLevel, false);
     }
 
     public void Shutdown()

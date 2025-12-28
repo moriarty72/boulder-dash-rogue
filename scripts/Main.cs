@@ -65,7 +65,9 @@ public partial class Main : Node
         gsChangeRoom,
         gsRockfordDead,
         gsGameOver,
-        gsGameOverPressFire
+        gsGameOverPressFire,
+        gsLevelDone,
+        gsLevelDonePressFire
     }
 
     private enum GameMode
@@ -221,6 +223,12 @@ public partial class Main : Node
             gameState = GameState.gsRockfordDead;
 
         GetNode<AudioStreamPlayer2D>("Game/ExplosionAudio").Play();
+    }
+
+    public void LevelCompleted()
+    {
+        gameState = GameState.gsLevelDone;
+        GetNode<AudioStreamPlayer2D>("Game/LevelCompleteAudio").Play();
     }
 
     private void Fade(float value, double duration, Action finishAction)
@@ -397,6 +405,33 @@ public partial class Main : Node
                     break;
                 }
 
+            case GameState.gsLevelDone:
+                {
+                    gameOverTimer ??= new Timer(0.5);
+
+                    if (gameOverTimer.IsElapsed(delta))
+                        gameState = GameState.gsLevelDonePressFire;
+
+                    ProcessLevel(delta);
+                    UpdateHUD();
+
+                    break;
+                }
+
+            case GameState.gsLevelDonePressFire:
+                {
+                    UserEvent userEvent = GetInputEvent(delta);
+                    if (userEvent == UserEvent.ueFire)
+                    {
+                        Fade(1, 0.5, () =>
+                        {
+                            NextLevel();
+                            Fade(0, 0.8, () => gameState = GameState.gsPlay);
+                        });
+                    }
+                    break;
+                }
+
             case GameState.gsGameOverPressFire:
                 {
                     UserEvent userEvent = GetInputEvent(delta);
@@ -523,5 +558,15 @@ public partial class Main : Node
         changeRoomContext = new() { dungeonRoomConnection = dungeonRoomConnection, connectionSide = connectionSide };
         gameState = GameState.gsChangeRoom;
     }
+
+    public void NextLevel()
+    {
+        if (currentGameMode == GameMode.gmClassic)
+            classicLevel.NextLevel();
+        else
+        {
+            // TODO rebuild new dungeon
+        }                    
+    }    
     #endregion
 }

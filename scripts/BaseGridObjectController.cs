@@ -7,6 +7,7 @@ public enum ItemType
     Mud,
     Rockford,
     MetalWall,
+    StoneWall,
     Rock,
     Door,
     ExitDoor,

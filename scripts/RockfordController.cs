@@ -98,8 +98,15 @@ public partial class RockfordController : BaseGridObjectController
                         return false;
                     }
 
+                case ItemType.ExitDoor:
+                    {
+                        ExitLevel(gridItem);   
+                        return true;
+                    }
+
                 case ItemType.Amoeba:
                 case ItemType.MetalWall:
+                case ItemType.StoneWall:
                     return false;
 
                 case ItemType.Key:
@@ -110,6 +117,12 @@ public partial class RockfordController : BaseGridObjectController
             }
         }
         return true;
+    }
+
+    private void ExitLevel(BaseGridObjectController gridItem)
+    {
+        mainController.RemoveGridItem(gridItem.GridPosition);
+        mainController.LevelCompleted();
     }
 
     private void CollectKey(BaseGridObjectController gridItem)

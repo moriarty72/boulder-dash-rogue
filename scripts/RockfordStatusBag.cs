@@ -29,11 +29,10 @@ public static class RockfordStatusBag
         }
     }
 
-    public static void Initialize(LevelSettings levelSettings)
+    public static void Initialize(LevelSettings levelSettings, bool resetScore)
     {
         currentLevelSettings = levelSettings;
 
-        Score = 0;
         DiamondsNeeded = levelSettings.diamondsNeeded;
         DiamondsPoint = levelSettings.diamondPoints;
         DiamondCollected = 0;
@@ -42,6 +41,8 @@ public static class RockfordStatusBag
         LevelCompleted = false;
 
         elapsed = 0.0;
+        if (resetScore)
+            Score = 0;
         
         CollectedKeys = [];
     }

@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://owx3d5utt5uw"]
+
+[ext_resource type="Script" uid="uid://5gn0ls80b270" path="res://scripts/StoneWall.cs" id="1_6wtpc"]
+[ext_resource type="Texture2D" uid="uid://05dnqvd78k6l" path="res://assets/stone-wall.png" id="1_cnc4h"]
+
+[node name="Stone-wall" type="Node2D"]
+script = ExtResource("1_6wtpc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(32, 32)
+texture = ExtResource("1_cnc4h")

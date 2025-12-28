@@ -37,7 +37,7 @@ public partial class FallingObjectController : BaseGridObjectController
                     if (gridItem.Type == ItemType.None)
                         return State.Fall;
 
-                    if ((gridItem.Type == ItemType.Rock) || (gridItem.Type == ItemType.Diamond))
+                    if ((gridItem.Type == ItemType.Rock) || (gridItem.Type == ItemType.Diamond) || (gridItem.Type == ItemType.MetalWall)|| (gridItem.Type == ItemType.StoneWall))
                     {
                         // check if rock or diamond must fall left/right
                         gridItem = mainController.GetGridItem(GridPosition.X - 1, GridPosition.Y + 1);
