@@ -175,41 +175,40 @@ drag_vertical_enabled = true
 drag_horizontal_offset = 1.0
 drag_vertical_offset = 1.0
 
-[node name="MainTheme" type="AudioStreamPlayer2D" parent="Game"]
+[node name="MainTheme" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
 stream = ExtResource("2_gqmmt")
 attenuation = 0.00728931
 parameters/looping = true
 
-[node name="ExplosionAudio" type="AudioStreamPlayer2D" parent="Game"]
+[node name="ExplosionAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
 stream = ExtResource("2_0wfyh")
-attenuation = 0.176777
 
-[node name="DiamondCollectAudio" type="AudioStreamPlayer2D" parent="Game"]
+[node name="DiamondCollectAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
 stream = ExtResource("3_sugp2")
 
-[node name="StonePushAudio" type="AudioStreamPlayer2D" parent="Game"]
+[node name="StonePushAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
 stream = ExtResource("4_tbgi4")
 
-[node name="StoneCollisionAudio" type="AudioStreamPlayer2D" parent="Game"]
+[node name="StoneCollisionAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
 stream = ExtResource("4_jyhfs")
 
-[node name="DiamondCollisionAudio" type="AudioStreamPlayer2D" parent="Game"]
+[node name="DiamondCollisionAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
 stream = ExtResource("6_tefeu")
 
-[node name="AmoebaAudio" type="AudioStreamPlayer2D" parent="Game"]
+[node name="AmoebaAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
 stream = ExtResource("7_o6xl0")
 parameters/looping = true
 
-[node name="KeyAudio" type="AudioStreamPlayer2D" parent="Game"]
+[node name="KeyAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
 stream = ExtResource("8_tipki")
 
-[node name="LevelCompleteAudio" type="AudioStreamPlayer2D" parent="Game"]
+[node name="LevelCompleteAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
 stream = ExtResource("10_jscy8")
 attenuation = 0.00728931
 
-[node name="RockfordWalkAudio" type="AudioStreamPlayer2D" parent="Game"]
+[node name="RockfordWalkAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
 stream = ExtResource("9_85g3d")
-attenuation = 0.00728931
+attenuation = 1e-05
 
 [node name="Title" type="CanvasLayer" parent="."]
 visible = false

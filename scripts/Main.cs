@@ -208,12 +208,12 @@ public partial class Main : Node
 
     public void PlayAudio(string audioName)
     {
-        GetNode<AudioStreamPlayer2D>("Game/" + audioName)?.Play();
+        GetNode<AudioStreamPlayer2D>("Game/Camera2D/" + audioName)?.Play();
     }
 
     public void StopAudio(string audioName)
     {
-        GetNode<AudioStreamPlayer2D>("Game/" + audioName)?.Stop();
+        GetNode<AudioStreamPlayer2D>("Game/Camera2D/" + audioName)?.Stop();
     }
 
     public void SpawnExplosion(Vector2I position, bool isRockfordDead)
@@ -223,13 +223,13 @@ public partial class Main : Node
         if (isRockfordDead || rockfordKilled)
             gameState = GameState.gsRockfordDead;
 
-        GetNode<AudioStreamPlayer2D>("Game/ExplosionAudio").Play();
+        GetNode<AudioStreamPlayer2D>("Game/Camera2D/ExplosionAudio").Play();
     }
 
     public void LevelCompleted()
     {
         gameState = GameState.gsLevelDone;
-        GetNode<AudioStreamPlayer2D>("Game/LevelCompleteAudio").Play();
+        GetNode<AudioStreamPlayer2D>("Game/Camera2D/LevelCompleteAudio").Play();
     }
 
     public void LevelCompletedPanelDone()
@@ -449,7 +449,7 @@ public partial class Main : Node
                         {
                             Hud hud = GetNode<CanvasLayer>("HUD") as Hud;
                             hud.HideLevelCompleted();
-                            
+
                             NextLevel();
                             Fade(0, 0.8, () => gameState = GameState.gsPlay);
                         });
