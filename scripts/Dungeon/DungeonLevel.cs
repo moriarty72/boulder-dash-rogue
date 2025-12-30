@@ -56,7 +56,9 @@ namespace ProceduralDungeon.Level
             InitializeStartRoom();
             InitializeRooms();
 
-            InitializeRoomsItems();
+            InitializeRoomKeys();
+            InitializeDungeonExit();
+            InitializeDungeonSettings();
 
             DumpFile();
         }
@@ -66,7 +68,7 @@ namespace ProceduralDungeon.Level
             rooms.ForEach((DungeonRoom room) => room.Shutdown());
         }
 
-        private void InitializeRoomsItems()
+        private void InitializeRoomKeys()
         {
             // place unlock keys...
             int roomOffset = 0;
@@ -74,7 +76,7 @@ namespace ProceduralDungeon.Level
             {
                 for (int w = 0; w < roomWeightCount.Count - 1; w++)
                 {
-                    int roomCount = rooms.Where(r => r.Weight == w).Count();
+                    int roomCount = rooms.Count(r => r.Weight == w);
                     int roomKeyIndex = rnd.Next(roomCount);
                     DungeonRoom dungeonRoom = rooms[roomOffset + roomKeyIndex];
                     Coordinate itemPosition = new(rnd.Next(1, dungeonRoom.WidthSize - 1), rnd.Next(1, dungeonRoom.HeightSize - 1));
@@ -83,6 +85,31 @@ namespace ProceduralDungeon.Level
                     roomOffset += roomCount;
                 }
             }
+        }
+
+        private void InitializeDungeonExit()
+        {
+            int maxRoomWeight = roomWeightCount[roomWeightCount.Count - 1];
+            List<DungeonRoom> roomsWithMaxWeight = rooms.FindAll(r => r.Weight == maxRoomWeight);
+            int roomExitIndex = rnd.Next(roomsWithMaxWeight.Count);
+
+            DungeonRoom dungeonRoom = roomsWithMaxWeight[roomExitIndex];
+            Coordinate itemPosition = new(rnd.Next(1, dungeonRoom.WidthSize - 1), rnd.Next(1, dungeonRoom.HeightSize - 1));
+
+            dungeonRoom.Items.Add(new DungeonExit(itemPosition));
+        }
+
+        private void InitializeDungeonSettings()
+        {
+            LevelSettings dungeonSettings = new ()
+            {
+                amoebaGrowTime = 10,
+                diamondPoints = 10,
+                diamondExtraPoints = 20,
+                caveTime = 150,
+                diamondsNeeded = 10
+            };
+            RockfordStatusBag.Initialize(dungeonSettings, true);
         }
 
         private void InitializeRoomWeights(int weightCount)
@@ -116,7 +143,7 @@ namespace ProceduralDungeon.Level
             List<string> map = new List<string>();
             map.Add("Seed: " + this.seed);
 
-            for(int y = 0; y < height; y++)
+            for (int y = 0; y < height; y++)
             {
                 string line1 = "";
                 string line2 = "";
@@ -282,7 +309,7 @@ namespace ProceduralDungeon.Level
             int randomConnection = rnd.Next((int)DungeonRoom.Connection.Max);
 
             int index = randomConnection;
-            while(true)
+            while (true)
             {
                 if (room.RoomConnections[index] == null)
                     break;
@@ -303,7 +330,7 @@ namespace ProceduralDungeon.Level
 
             if (((DungeonRoom.Connection)index == DungeonRoom.Connection.Right) && (room.Position.X == (width - 1)))
                 return DungeonRoom.Connection.Max;
-        
+
             return (DungeonRoom.Connection)index;
         }
 

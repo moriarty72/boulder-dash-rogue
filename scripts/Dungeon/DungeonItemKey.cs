@@ -17,4 +17,13 @@ namespace ProceduralDungeon.Level
             this.keyLevel = keyLevel;
         }
     }
+
+    public class DungeonExit : DungeonItem
+    {
+        public DungeonExit(Coordinate position)
+            : base(0, position)
+        {
+        }
+    }
+
 }

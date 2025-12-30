@@ -29,12 +29,15 @@ public class DungeonRoom(int index, int widthSize, int heightSize, Random rnd, b
     private int index = index;
 
     private readonly bool spawnTestLevel = spawnTestLevel;
-    
+
     private int weight = 0;
     private Coordinate position;
     private DungeonRoomConnection[] roomConnections = new DungeonRoomConnection[4];
     private int[] roomConnectionPositions = new int[4];
     private List<DungeonItem> items = new List<DungeonItem>();
+
+    private bool exitUnlocked;
+    private DungeonExit dungeonExit = null;
 
     public int Weight { get { return weight; } set { weight = value; } }
     public Coordinate Position { get { return position; } set { position = value; } }
@@ -68,7 +71,8 @@ public class DungeonRoom(int index, int widthSize, int heightSize, Random rnd, b
             else if (connectionSide == Connection.Right)
             {
                 rockfordSpawPosition = new(1, RoomConnectionPositions[(int)Connection.Left]);
-            } else
+            }
+            else
             {
                 rockfordSpawPosition = new(1, 1);
             }
@@ -305,6 +309,13 @@ public class DungeonRoom(int index, int widthSize, int heightSize, Random rnd, b
 
                             keyObject.SetKeyColor((DoorController.Color)dungeonItemKey.KeyLevel);
                         }
+                        else if (item.GetType() == typeof(DungeonExit))
+                        {
+                            dungeonExit = (DungeonExit)item;
+
+                            RemoveGridItem(dungeonExit.Position.ToVector2I());
+                            AddGridItem<MetalWall, BaseGridObjectController>(PackedSceneManager.MetalWallScene, ItemType.MetalWall, new(dungeonExit.Position.X * Global.SPRITE_WIDTH, dungeonExit.Position.Y * Global.SPRITE_HEIGHT), dungeonExit.Position.ToVector2I());
+                        }
                     }
                     catch (Exception e)
                     {
@@ -379,6 +390,26 @@ public class DungeonRoom(int index, int widthSize, int heightSize, Random rnd, b
 
         doorObject.Initialize();
     }
+    private void UnlockExit()
+    {
+        mainController.PlayAudio("KeyAudio");
+
+        exitUnlocked = true;
+        Vector2I exitPosition = dungeonExit.Position.ToVector2I(); 
+        RemoveGridItem(exitPosition);
+        AddGridItem<ExitDoor, BaseGridObjectController>(PackedSceneManager.ExitDoorScene, ItemType.ExitDoor, new(exitPosition.X * Global.SPRITE_WIDTH, exitPosition.Y * Global.SPRITE_HEIGHT), exitPosition);
+    }
+
+    public override void ProcessGameObjects(double delta)
+    {
+        base.ProcessGameObjects(delta);
+
+        if ((dungeonExit != null) && RockfordStatusBag.LevelCompleted && !exitUnlocked)
+        {
+            UnlockExit();
+        }
+    }
+
     public void Shutdown()
     {
         if (rockfordObject != null)
