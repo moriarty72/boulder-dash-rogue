@@ -55,4 +55,9 @@ public static class RockfordStatusBag
         DiamondsPoint = LevelCompleted ? currentLevelSettings.diamondExtraPoints : currentLevelSettings.diamondPoints;
         Score += DiamondsPoint;
     }
+
+    public static void LevelCompleteReward()
+    {
+        Score += TimeLeft;
+    }
 }

@@ -19,4 +19,10 @@ public class Timer
         lastTick = 0;
         return true;
     }
+
+    public void Reset(double elapsed)
+    {
+        elapsedTick = elapsed;
+        lastTick = 0;
+    }
 }

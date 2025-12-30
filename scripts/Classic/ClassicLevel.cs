@@ -4,7 +4,7 @@ using Godot;
 
 public class ClassicLevel : LevelGrid
 {
-    private int currentLevel = 2;
+    private int currentLevel = 0;
 
     private List<BaseGridObjectController> levelMapObjects = null;
     private LevelSettings currentLevelSettings;

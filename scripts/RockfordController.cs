@@ -14,6 +14,7 @@ public partial class RockfordController : BaseGridObjectController
         Move,
         Push,
         Stand,
+        LevelCompleted,
         Dead
     }
 
@@ -121,6 +122,7 @@ public partial class RockfordController : BaseGridObjectController
 
     private void ExitLevel(BaseGridObjectController gridItem)
     {
+        CurrentState = State.LevelCompleted;
         mainController.RemoveGridItem(gridItem.GridPosition);
         mainController.LevelCompleted();
     }
@@ -291,7 +293,7 @@ public partial class RockfordController : BaseGridObjectController
 
     public override void ProcessAndUpdate(double delta)
     {
-        if (CurrentState == State.Dead)
+        if ((CurrentState == State.Dead) || (CurrentState == State.LevelCompleted))
             return;
 
         ProcessUserInput(delta);

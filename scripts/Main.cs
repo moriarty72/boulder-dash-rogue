@@ -67,6 +67,7 @@ public partial class Main : Node
         gsGameOver,
         gsGameOverPressFire,
         gsLevelDone,
+        gsLevelBonus,
         gsLevelDonePressFire
     }
 
@@ -153,10 +154,10 @@ public partial class Main : Node
         classicLevel.Build();
     }
 
-    private void UpdateHUD()
+    private void UpdateHUD(double delta)
     {
         Hud hud = GetNode<CanvasLayer>("HUD") as Hud;
-        hud.Update();
+        hud.Update(delta);
 
         if (gameState == GameState.gsGameOver)
             GetNode<Label>("HUD/GameOverLabel").Visible = true;
@@ -231,6 +232,12 @@ public partial class Main : Node
         GetNode<AudioStreamPlayer2D>("Game/LevelCompleteAudio").Play();
     }
 
+    public void LevelCompletedPanelDone()
+    {
+        RockfordStatusBag.LevelCompleteReward();
+        gameState = GameState.gsLevelDonePressFire;
+    }
+
     private void Fade(float value, double duration, Action finishAction)
     {
         GetNode<CanvasLayer>("Overlay").Visible = true;
@@ -303,6 +310,8 @@ public partial class Main : Node
                 {
                     GetNode<Node2D>("Game").Visible = false;
                     GetNode<CanvasLayer>("HUD").Visible = false;
+                    GetNode<PanelContainer>("HUD/LevelCompletedPanel").Visible = false;
+
                     GetNode<CanvasLayer>("Title").Visible = true;
                     GetNode<CanvasLayer>("Shader").Visible = true;
 
@@ -350,7 +359,7 @@ public partial class Main : Node
                     else
                         InitializeLevel();
 
-                    UpdateHUD();
+                    UpdateHUD(delta);
 
                     PlayAudio("ExplosionAudio");
 
@@ -363,7 +372,8 @@ public partial class Main : Node
                 {
                     RockfordStatusBag.Update(delta);
                     ProcessLevel(delta);
-                    UpdateHUD();
+                    UpdateHUD(delta);
+
                     break;
                 }
 
@@ -400,7 +410,7 @@ public partial class Main : Node
                         gameState = GameState.gsGameOverPressFire;
 
                     ProcessLevel(delta);
-                    UpdateHUD();
+                    UpdateHUD(delta);
 
                     break;
                 }
@@ -410,10 +420,22 @@ public partial class Main : Node
                     gameOverTimer ??= new Timer(0.5);
 
                     if (gameOverTimer.IsElapsed(delta))
-                        gameState = GameState.gsLevelDonePressFire;
+                    {
+                        Hud hud = GetNode<CanvasLayer>("HUD") as Hud;
+                        hud.ShowLevelCompleted(this);
+
+                        gameState = GameState.gsLevelBonus;
+                    }
 
                     ProcessLevel(delta);
-                    UpdateHUD();
+                    UpdateHUD(delta);
+
+                    break;
+                }
+
+            case GameState.gsLevelBonus:
+                {
+                    UpdateHUD(delta);
 
                     break;
                 }
@@ -425,6 +447,9 @@ public partial class Main : Node
                     {
                         Fade(1, 0.5, () =>
                         {
+                            Hud hud = GetNode<CanvasLayer>("HUD") as Hud;
+                            hud.HideLevelCompleted();
+                            
                             NextLevel();
                             Fade(0, 0.8, () => gameState = GameState.gsPlay);
                         });
@@ -566,7 +591,7 @@ public partial class Main : Node
         else
         {
             // TODO rebuild new dungeon
-        }                    
-    }    
+        }
+    }
     #endregion
 }
