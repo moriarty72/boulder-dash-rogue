@@ -89,7 +89,7 @@ namespace ProceduralDungeon.Level
 
         private void InitializeDungeonExit()
         {
-            int maxRoomWeight = roomWeightCount[roomWeightCount.Count - 1];
+            int maxRoomWeight = rooms[rooms.Count - 1].Weight;
             List<DungeonRoom> roomsWithMaxWeight = rooms.FindAll(r => r.Weight == maxRoomWeight);
             int roomExitIndex = rnd.Next(roomsWithMaxWeight.Count);
 
@@ -291,13 +291,13 @@ namespace ProceduralDungeon.Level
 
         private int GetRoomWeight()
         {
-            if (this.roomWeightCount == null)
+            if (roomWeightCount == null)
                 return 0;
 
             int roomWeight;
-            for (roomWeight = 0; roomWeight < this.roomWeightCount.Count; roomWeight++)
+            for (roomWeight = 0; roomWeight < roomWeightCount.Count; roomWeight++)
             {
-                if (this.roomWeightCount[roomWeight]-- > 0)
+                if (roomWeightCount[roomWeight]-- > 0)
                     break;
             }
 
