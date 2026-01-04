@@ -15,5 +15,5 @@ public static class PackedSceneManager
     public static PackedScene KeyScene = GD.Load<PackedScene>("res://scenes//key.tscn");
     public static PackedScene ExitDoorScene = GD.Load<PackedScene>("res://scenes//exit-door.tscn");
     public static PackedScene StoneWallScene = GD.Load<PackedScene>("res://scenes//stone-wall.tscn");
-
+    public static PackedScene TreasureChestScene = GD.Load<PackedScene>("res://scenes//treasure-chest.tscn");
 }

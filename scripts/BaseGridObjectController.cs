@@ -16,7 +16,8 @@ public enum ItemType
     Explosion,
     Amoeba,
     EnemySquare,
-    EnemyButterfly
+    EnemyButterfly,
+    TreasureChest
 }
 
 public class BaseGridObjectController

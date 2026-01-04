@@ -58,6 +58,8 @@ namespace ProceduralDungeon.Level
 
             InitializeRoomKeys();
             InitializeDungeonExit();
+            InitializeDungeonTreasureChest();
+
             InitializeDungeonSettings();
 
             DumpFile();
@@ -99,9 +101,26 @@ namespace ProceduralDungeon.Level
             dungeonRoom.Items.Add(new DungeonExit(itemPosition));
         }
 
+        private void InitializeDungeonTreasureChest()
+        {
+            float randomPercent = rnd.Next(1, 100) * 0.01f;
+            int roomCount = rooms.Count;
+            int maxTreasureChestCount = Math.Max((int)Math.Floor(Math.Round(roomCount * randomPercent)), 1);
+
+            int count = rnd.Next(1, maxTreasureChestCount);
+            for (int i = 0; i < count; i++)
+            {
+                int roomIndex = rnd.Next(roomCount - 1);
+                DungeonRoom dungeonRoom = rooms[roomIndex];
+                Coordinate itemPosition = new(rnd.Next(1, dungeonRoom.WidthSize - 1), rnd.Next(1, dungeonRoom.HeightSize - 1));
+
+                dungeonRoom.Items.Add(new DungeonTreasureChest(itemPosition));
+            }
+        }
+
         private void InitializeDungeonSettings()
         {
-            LevelSettings dungeonSettings = new ()
+            LevelSettings dungeonSettings = new()
             {
                 amoebaGrowTime = 10,
                 diamondPoints = 10,

@@ -578,6 +578,11 @@ public partial class Main : Node
         return (currentGameMode == GameMode.gmClassic) ? classicLevel.GetRockfordPosition() : dungeonRoom.GetRockfordPosition();
     }
 
+    public void OpenTreasureChest(BaseGridObjectController gridItem)
+    {
+        (gridItem as TreasureChestController).Open();
+    }
+
     public void ChangeRoom(DungeonRoomConnection dungeonRoomConnection, DungeonRoom.Connection connectionSide)
     {
         changeRoomContext = new() { dungeonRoomConnection = dungeonRoomConnection, connectionSide = connectionSide };

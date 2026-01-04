@@ -101,8 +101,14 @@ public partial class RockfordController : BaseGridObjectController
 
                 case ItemType.ExitDoor:
                     {
-                        ExitLevel(gridItem);   
+                        ExitLevel(gridItem);
                         return true;
+                    }
+
+                case ItemType.TreasureChest:
+                    {
+                        OpenTreasureChest(gridItem);
+                        return false;
                     }
 
                 case ItemType.Amoeba:
@@ -119,14 +125,12 @@ public partial class RockfordController : BaseGridObjectController
         }
         return true;
     }
-
     private void ExitLevel(BaseGridObjectController gridItem)
     {
         CurrentState = State.LevelCompleted;
         mainController.RemoveGridItem(gridItem.GridPosition);
         mainController.LevelCompleted();
     }
-
     private void CollectKey(BaseGridObjectController gridItem)
     {
         KeyController keyController = (KeyController)gridItem;
@@ -136,7 +140,6 @@ public partial class RockfordController : BaseGridObjectController
         mainController.PlayAudio("KeyAudio");
 
     }
-
     private void CollectDiamond(BaseGridObjectController gridItem)
     {
         mainController.RemoveGridItem(gridItem.GridPosition);
@@ -144,7 +147,11 @@ public partial class RockfordController : BaseGridObjectController
 
         RockfordStatusBag.CollectDiamond();
     }
-
+    private void OpenTreasureChest(BaseGridObjectController gridItem)
+    {
+        mainController.PlayAudio("DiamondCollectAudio");
+        mainController.OpenTreasureChest(gridItem);
+    }
     public void RockfordFireAction(Vector2I position, MoveDirection direction)
     {
         BaseGridObjectController gridItem = null;
@@ -158,23 +165,34 @@ public partial class RockfordController : BaseGridObjectController
         else if (direction == MoveDirection.right)
             gridItem = mainController.GetGridItem(position.X + 1, position.Y);
 
-        if (gridItem.Type == ItemType.Mud)
-            mainController.RemoveGridItem(gridItem.GridPosition);
-        else if (gridItem.Type == ItemType.Rock)
+        switch (gridItem.Type)
         {
-            if (CanRockfordPushRock(gridItem, direction))
-                (gridItem as FallingObjectController).CurrentState = direction == MoveDirection.left ? FallingObjectController.State.PushedLeft : FallingObjectController.State.PushedRight;
-        }
-        else if (gridItem.Type == ItemType.Diamond)
-        {
-            CollectDiamond(gridItem);
-        }
-        else if (gridItem.Type == ItemType.Key)
-        {
-            CollectKey(gridItem);
+            case ItemType.Mud:
+                mainController.RemoveGridItem(gridItem.GridPosition);
+                break;
+
+            case ItemType.Rock:
+                if (CanRockfordPushRock(gridItem, direction) && gridItem is FallingObjectController fallingObj)
+                {
+                    fallingObj.CurrentState = (direction == MoveDirection.left)
+                        ? FallingObjectController.State.PushedLeft
+                        : FallingObjectController.State.PushedRight;
+                }
+                break;
+
+            case ItemType.Diamond:
+                CollectDiamond(gridItem);
+                break;
+
+            case ItemType.Key:
+                CollectKey(gridItem);
+                break;
+
+            case ItemType.TreasureChest:
+                OpenTreasureChest(gridItem);
+                break;
         }
     }
-
     private void ComputeRockfordPosition(double delta, MoveDirection moveDirection)
     {
         PrevGridPosition = new(GridPosition.X, GridPosition.Y);
@@ -211,7 +229,6 @@ public partial class RockfordController : BaseGridObjectController
             RockfordFireAction(GridPosition, moveDirection);
         }
     }
-
     private void ProcessPosition(double delta, MoveDirection moveDirection)
     {
         bool ProcessMovement(ref double delayTime, double maxDelayTime)
@@ -256,7 +273,6 @@ public partial class RockfordController : BaseGridObjectController
                 }
         }
     }
-
     private void ProcessUserInput(double delta)
     {
         Main.UserEvent inputEvent = mainController.GetInputEvent(delta);
@@ -290,7 +306,6 @@ public partial class RockfordController : BaseGridObjectController
 
         // GD.Print("Current Rockford state: [", CurrentState, "] InputEvent: [", inputEvent, "]");
     }
-
     public override void ProcessAndUpdate(double delta)
     {
         if ((CurrentState == State.Dead) || (CurrentState == State.LevelCompleted))

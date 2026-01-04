@@ -26,4 +26,13 @@ namespace ProceduralDungeon.Level
         }
     }
 
+    public class DungeonTreasureChest : DungeonItem
+    {
+        public DungeonTreasureChest(Coordinate position)
+            : base(0, position)
+        {
+        }
+    }
+
+
 }

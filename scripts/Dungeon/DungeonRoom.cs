@@ -316,6 +316,13 @@ public class DungeonRoom(int index, int widthSize, int heightSize, Random rnd, b
                             RemoveGridItem(dungeonExit.Position.ToVector2I());
                             AddGridItem<MetalWall, BaseGridObjectController>(PackedSceneManager.MetalWallScene, ItemType.MetalWall, new(dungeonExit.Position.X * Global.SPRITE_WIDTH, dungeonExit.Position.Y * Global.SPRITE_HEIGHT), dungeonExit.Position.ToVector2I());
                         }
+                        if (item.GetType() == typeof(DungeonTreasureChest))
+                        {
+                            DungeonTreasureChest dungeonTreasureChest = (DungeonTreasureChest)item;
+
+                            RemoveGridItem(dungeonTreasureChest.Position.ToVector2I());
+                            AddGridItem<TreasureChest, TreasureChestController>(PackedSceneManager.TreasureChestScene, ItemType.TreasureChest, new(dungeonTreasureChest.Position.X * Global.SPRITE_WIDTH, dungeonTreasureChest.Position.Y * Global.SPRITE_HEIGHT), dungeonTreasureChest.Position.ToVector2I());
+                        }
                     }
                     catch (Exception e)
                     {
@@ -395,7 +402,7 @@ public class DungeonRoom(int index, int widthSize, int heightSize, Random rnd, b
         mainController.PlayAudio("KeyAudio");
 
         exitUnlocked = true;
-        Vector2I exitPosition = dungeonExit.Position.ToVector2I(); 
+        Vector2I exitPosition = dungeonExit.Position.ToVector2I();
         RemoveGridItem(exitPosition);
         AddGridItem<ExitDoor, BaseGridObjectController>(PackedSceneManager.ExitDoorScene, ItemType.ExitDoor, new(exitPosition.X * Global.SPRITE_WIDTH, exitPosition.Y * Global.SPRITE_HEIGHT), exitPosition);
     }

@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3 uid="uid://cc5b5evamsbfo"]
+
+[ext_resource type="Texture2D" uid="uid://tfurs8k85joh" path="res://assets/treasure-chest.png" id="1_67lwb"]
+[ext_resource type="Script" uid="uid://bpqls812nao67" path="res://scripts/TreasureChest.cs" id="1_el7il"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_el7il"]
+atlas = ExtResource("1_67lwb")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tgoj4"]
+atlas = ExtResource("1_67lwb")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bdtiv"]
+atlas = ExtResource("1_67lwb")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u8xqo"]
+animations = [{
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_el7il")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_tgoj4")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_bdtiv")
+}],
+"loop": false,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y3y10"]
+size = Vector2(65, 63)
+
+[node name="Treasure-chest" type="Area2D"]
+script = ExtResource("1_el7il")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(32, 32)
+sprite_frames = SubResource("SpriteFrames_u8xqo")
+animation = &"open"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(32, 32)
+shape = SubResource("RectangleShape2D_y3y10")
