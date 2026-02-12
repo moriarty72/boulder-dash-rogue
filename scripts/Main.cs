@@ -123,7 +123,7 @@ public partial class Main : Node
 
     private ChangeRoomContext changeRoomContext;
 
-    private GameMode currentGameMode = GameMode.gmClassic;
+    private GameMode currentGameMode = GameMode.gmDungeon;
 
     private const int CLASSIC_LEVEL_WIDTH = 40;
     private const int CLASSIC_LEVEL_HEIGHT = 22;
@@ -317,7 +317,7 @@ public partial class Main : Node
 
                     Fade(0, 0.8, () => gameState = GameState.gsTitle);
 
-                    toggleStartModeMenu(true);
+                    toggleStartModeMenu(false);
 
                     PlayAudio("MainTheme");
                     break;
@@ -331,9 +331,9 @@ public partial class Main : Node
             case GameState.gsTitle:
                 {
                     UserEvent userEvent = GetInputEvent(delta);
-                    if ((userEvent == UserEvent.ueLeft) || (userEvent == UserEvent.ueRight))
+                    if ((userEvent == UserEvent.ueUp) || (userEvent == UserEvent.ueDown))
                     {
-                        toggleStartModeMenu(userEvent == UserEvent.ueLeft);
+                        toggleStartModeMenu(userEvent == UserEvent.ueDown);
                     }
                     else if (userEvent == UserEvent.ueFire)
                     {

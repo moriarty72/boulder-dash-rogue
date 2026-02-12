@@ -1,4 +1,4 @@
-[gd_scene load_steps=50 format=3 uid="uid://b70onn202o232"]
+[gd_scene format=3 uid="uid://b70onn202o232"]
 
 [ext_resource type="Script" uid="uid://bn5mtotml51bv" path="res://scripts/Main.cs" id="1_o5qli"]
 [ext_resource type="AudioStream" uid="uid://0fodhcl5ss8k" path="res://assets/audio/exploded.ogg" id="2_0wfyh"]
@@ -85,11 +85,11 @@ animations = [{
 [sub_resource type="LabelSettings" id="LabelSettings_trceg"]
 font_size = 92
 
-[sub_resource type="Theme" id="Theme_gqmmt"]
+[sub_resource type="Theme" id="Theme_yc10j"]
 default_font = ExtResource("10_choun")
 default_font_size = 40
 
-[sub_resource type="Theme" id="Theme_yc10j"]
+[sub_resource type="Theme" id="Theme_gqmmt"]
 default_font = ExtResource("10_choun")
 default_font_size = 40
 
@@ -146,7 +146,7 @@ shader_parameter/flicker_intensity = 0.025
 shader_parameter/color_offset = 1.5
 shader_parameter/blur = 0.15
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=1036322082]
 material = SubResource("CanvasItemMaterial_o5qli")
 script = ExtResource("1_o5qli")
 disableInputDelay = 0.15
@@ -161,10 +161,10 @@ minRoomHeightSize = 12
 maxRoomWidthSize = 40
 maxRoomHeightSize = 24
 
-[node name="Game" type="Node2D" parent="."]
+[node name="Game" type="Node2D" parent="." unique_id=823255291]
 visible = false
 
-[node name="Camera2D" type="Camera2D" parent="Game"]
+[node name="Camera2D" type="Camera2D" parent="Game" unique_id=1468843524]
 limit_left = 0
 limit_top = 0
 limit_smoothed = true
@@ -175,55 +175,54 @@ drag_vertical_enabled = true
 drag_horizontal_offset = 1.0
 drag_vertical_offset = 1.0
 
-[node name="MainTheme" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
+[node name="MainTheme" type="AudioStreamPlayer2D" parent="Game/Camera2D" unique_id=1085912539]
 stream = ExtResource("2_gqmmt")
 attenuation = 0.00728931
 parameters/looping = true
 
-[node name="ExplosionAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
+[node name="ExplosionAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D" unique_id=225063912]
 stream = ExtResource("2_0wfyh")
 
-[node name="DiamondCollectAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
+[node name="DiamondCollectAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D" unique_id=329172805]
 stream = ExtResource("3_sugp2")
 
-[node name="StonePushAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
+[node name="StonePushAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D" unique_id=1696806402]
 stream = ExtResource("4_tbgi4")
 
-[node name="StoneCollisionAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
+[node name="StoneCollisionAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D" unique_id=1469901044]
 stream = ExtResource("4_jyhfs")
 
-[node name="DiamondCollisionAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
+[node name="DiamondCollisionAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D" unique_id=1934890938]
 stream = ExtResource("6_tefeu")
 
-[node name="AmoebaAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
+[node name="AmoebaAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D" unique_id=336031153]
 stream = ExtResource("7_o6xl0")
 parameters/looping = true
 
-[node name="KeyAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
+[node name="KeyAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D" unique_id=670216589]
 stream = ExtResource("8_tipki")
 
-[node name="LevelCompleteAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
+[node name="LevelCompleteAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D" unique_id=2055005436]
 stream = ExtResource("10_jscy8")
 attenuation = 0.00728931
 
-[node name="RockfordWalkAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D"]
+[node name="RockfordWalkAudio" type="AudioStreamPlayer2D" parent="Game/Camera2D" unique_id=1376658045]
 stream = ExtResource("9_85g3d")
 attenuation = 1e-05
 
-[node name="Title" type="CanvasLayer" parent="."]
-visible = false
+[node name="Title" type="CanvasLayer" parent="." unique_id=1386421375]
 
-[node name="Background" type="ColorRect" parent="Title"]
+[node name="Background" type="ColorRect" parent="Title" unique_id=993970164]
 offset_right = 1276.0
 offset_bottom = 763.0
 color = Color(0, 0, 0, 1)
 
-[node name="Image" type="Sprite2D" parent="Title"]
+[node name="Image" type="Sprite2D" parent="Title" unique_id=1091490939]
 position = Vector2(641, 300)
 scale = Vector2(5.01333, 3.72)
 texture = ExtResource("2_eb6dy")
 
-[node name="RockfordHead" type="AnimatedSprite2D" parent="Title"]
+[node name="RockfordHead" type="AnimatedSprite2D" parent="Title" unique_id=691353730]
 texture_filter = 1
 position = Vector2(619, 468)
 scale = Vector2(2.5625, 2.07813)
@@ -232,7 +231,7 @@ autoplay = "default"
 frame = 5
 frame_progress = 0.0143074
 
-[node name="Text" type="Label" parent="Title"]
+[node name="Text" type="Label" parent="Title" unique_id=2039427412]
 anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
@@ -248,31 +247,37 @@ Dungeon"
 label_settings = SubResource("LabelSettings_trceg")
 horizontal_alignment = 1
 
-[node name="StartMenu" type="HBoxContainer" parent="Title"]
-offset_top = 555.0
-offset_right = 1282.0
-offset_bottom = 589.0
-theme_override_constants/separation = 50
+[node name="StartMenu" type="VBoxContainer" parent="Title" unique_id=1275257727]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 169.0
+offset_bottom = 237.0
+grow_horizontal = 2
+grow_vertical = 2
 alignment = 1
 
-[node name="Classic" type="Label" parent="Title/StartMenu"]
-layout_mode = 2
-theme = SubResource("Theme_gqmmt")
-text = "start classic"
-
-[node name="Dungeon" type="Label" parent="Title/StartMenu"]
+[node name="Dungeon" type="Label" parent="Title/StartMenu" unique_id=158366401]
 layout_mode = 2
 theme = SubResource("Theme_yc10j")
 text = "start dungeon"
+horizontal_alignment = 1
 
-[node name="Credits" type="Label" parent="Title"]
+[node name="Classic" type="Label" parent="Title/StartMenu" unique_id=602370821]
+layout_mode = 2
+theme = SubResource("Theme_gqmmt")
+text = "start classic"
+horizontal_alignment = 1
+
+[node name="Credits" type="Label" parent="Title" unique_id=1964806184]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -3.0
-offset_top = -152.0
-offset_bottom = -105.0
+offset_top = -127.0
+offset_bottom = -80.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "Original game by Peter liepa and chris grey 
@@ -280,15 +285,15 @@ First start software (c) 1984"
 label_settings = SubResource("LabelSettings_a8y0u")
 horizontal_alignment = 1
 
-[node name="CreditsNew" type="Label" parent="Title"]
+[node name="CreditsNew" type="Label" parent="Title" unique_id=132747332]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -1.0
-offset_top = -80.0
+offset_top = -68.0
 offset_right = -1.0
-offset_bottom = -33.0
+offset_bottom = -21.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "Remade and reinterpreted in godot engine
@@ -296,10 +301,11 @@ by riccardo ceccato (rickmoriarty@gmail.com) 2026"
 label_settings = SubResource("LabelSettings_a8y0u")
 horizontal_alignment = 1
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=467209185]
+visible = false
 script = ExtResource("10_ya4ey")
 
-[node name="GameOverLabel" type="Label" parent="HUD"]
+[node name="GameOverLabel" type="Label" parent="HUD" unique_id=1868578977]
 anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
@@ -314,7 +320,7 @@ theme_override_font_sizes/font_size = 128
 text = "GAME OVER"
 horizontal_alignment = 1
 
-[node name="GameOverPressFireLabel" type="Label" parent="HUD"]
+[node name="GameOverPressFireLabel" type="Label" parent="HUD" unique_id=30790946]
 anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
@@ -330,29 +336,29 @@ text = "Press fire
 "
 horizontal_alignment = 1
 
-[node name="InfoContainer" type="HBoxContainer" parent="HUD"]
+[node name="InfoContainer" type="HBoxContainer" parent="HUD" unique_id=440029670]
 offset_right = 910.0
 offset_bottom = 69.0
 theme = SubResource("Theme_2wyq8")
 
-[node name="Sparcer" type="Panel" parent="HUD/InfoContainer"]
+[node name="Sparcer" type="Panel" parent="HUD/InfoContainer" unique_id=477542511]
 custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 theme = SubResource("Theme_vxglm")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_2f3dj")
 
-[node name="LevelDone" type="HBoxContainer" parent="HUD/InfoContainer"]
+[node name="LevelDone" type="HBoxContainer" parent="HUD/InfoContainer" unique_id=1766798273]
 layout_mode = 2
 
-[node name="Diamond" type="TextureRect" parent="HUD/InfoContainer/LevelDone"]
-layout_mode = 2
-texture = ExtResource("15_yc10j")
-
-[node name="Diamond2" type="TextureRect" parent="HUD/InfoContainer/LevelDone"]
+[node name="Diamond" type="TextureRect" parent="HUD/InfoContainer/LevelDone" unique_id=1014412551]
 layout_mode = 2
 texture = ExtResource("15_yc10j")
 
-[node name="DiamondNeeded" type="Label" parent="HUD/InfoContainer"]
+[node name="Diamond2" type="TextureRect" parent="HUD/InfoContainer/LevelDone" unique_id=548860142]
+layout_mode = 2
+texture = ExtResource("15_yc10j")
+
+[node name="DiamondNeeded" type="Label" parent="HUD/InfoContainer" unique_id=1336533165]
 custom_minimum_size = Vector2(132, 0)
 layout_mode = 2
 theme = SubResource("Theme_jscy8")
@@ -361,11 +367,11 @@ text = "00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Diamond" type="TextureRect" parent="HUD/InfoContainer"]
+[node name="Diamond" type="TextureRect" parent="HUD/InfoContainer" unique_id=420379825]
 layout_mode = 2
 texture = ExtResource("15_yc10j")
 
-[node name="DiamondPoint" type="Label" parent="HUD/InfoContainer"]
+[node name="DiamondPoint" type="Label" parent="HUD/InfoContainer" unique_id=410859175]
 custom_minimum_size = Vector2(132, 0)
 layout_mode = 2
 theme = SubResource("Theme_pm3ni")
@@ -373,13 +379,13 @@ text = "00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Sparcer2" type="Panel" parent="HUD/InfoContainer"]
+[node name="Sparcer2" type="Panel" parent="HUD/InfoContainer" unique_id=1999558031]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 theme = SubResource("Theme_2f3dj")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_yq6so")
 
-[node name="DiamondCollected" type="Label" parent="HUD/InfoContainer"]
+[node name="DiamondCollected" type="Label" parent="HUD/InfoContainer" unique_id=1248224227]
 custom_minimum_size = Vector2(132, 0)
 layout_mode = 2
 theme = SubResource("Theme_y6deb")
@@ -387,12 +393,12 @@ theme_override_colors/font_color = Color(0.929412, 0.952941, 0.635294, 1)
 text = "00"
 horizontal_alignment = 1
 
-[node name="Sparcer3" type="Panel" parent="HUD/InfoContainer"]
+[node name="Sparcer3" type="Panel" parent="HUD/InfoContainer" unique_id=561194408]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_yc10j")
 
-[node name="Timer" type="Label" parent="HUD/InfoContainer"]
+[node name="Timer" type="Label" parent="HUD/InfoContainer" unique_id=339312726]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme = SubResource("Theme_og1vs")
@@ -400,16 +406,16 @@ text = "000"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Sparcer4" type="Panel" parent="HUD/InfoContainer"]
+[node name="Sparcer4" type="Panel" parent="HUD/InfoContainer" unique_id=1897381001]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_jscy8")
 
-[node name="Score" type="Label" parent="HUD/InfoContainer"]
+[node name="Score" type="Label" parent="HUD/InfoContainer" unique_id=1921367882]
 layout_mode = 2
 text = "000000"
 
-[node name="KeyContainer" type="HBoxContainer" parent="HUD"]
+[node name="KeyContainer" type="HBoxContainer" parent="HUD" unique_id=1808040414]
 clip_contents = true
 anchors_preset = 3
 anchor_left = 1.0
@@ -422,27 +428,27 @@ grow_horizontal = 0
 grow_vertical = 0
 alignment = 2
 
-[node name="Yellow" type="TextureRect" parent="HUD/KeyContainer"]
+[node name="Yellow" type="TextureRect" parent="HUD/KeyContainer" unique_id=1988148112]
 layout_mode = 2
 texture = ExtResource("18_pm3ni")
 
-[node name="Silver" type="TextureRect" parent="HUD/KeyContainer"]
+[node name="Silver" type="TextureRect" parent="HUD/KeyContainer" unique_id=1500675954]
 layout_mode = 2
 texture = ExtResource("17_jscy8")
 
-[node name="Red" type="TextureRect" parent="HUD/KeyContainer"]
+[node name="Red" type="TextureRect" parent="HUD/KeyContainer" unique_id=194400859]
 layout_mode = 2
 texture = ExtResource("16_yc10j")
 
-[node name="Green" type="TextureRect" parent="HUD/KeyContainer"]
+[node name="Green" type="TextureRect" parent="HUD/KeyContainer" unique_id=697797270]
 layout_mode = 2
 texture = ExtResource("15_gqmmt")
 
-[node name="Blue" type="TextureRect" parent="HUD/KeyContainer"]
+[node name="Blue" type="TextureRect" parent="HUD/KeyContainer" unique_id=252536874]
 layout_mode = 2
 texture = ExtResource("14_0ld40")
 
-[node name="LevelCompletedPanel" type="PanelContainer" parent="HUD"]
+[node name="LevelCompletedPanel" type="PanelContainer" parent="HUD" unique_id=968111902]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -455,58 +461,58 @@ offset_bottom = 176.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="BonusLabelContainer" type="VBoxContainer" parent="HUD/LevelCompletedPanel"]
+[node name="BonusLabelContainer" type="VBoxContainer" parent="HUD/LevelCompletedPanel" unique_id=1354472644]
 layout_mode = 2
 
-[node name="Spacer" type="Panel" parent="HUD/LevelCompletedPanel/BonusLabelContainer"]
+[node name="Spacer" type="Panel" parent="HUD/LevelCompletedPanel/BonusLabelContainer" unique_id=940421854]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_pm3ni")
 
-[node name="LevelCompletedLabel" type="Label" parent="HUD/LevelCompletedPanel/BonusLabelContainer"]
+[node name="LevelCompletedLabel" type="Label" parent="HUD/LevelCompletedPanel/BonusLabelContainer" unique_id=1828736404]
 layout_mode = 2
 theme = SubResource("Theme_yq6so")
 theme_override_colors/font_color = Color(0.929412, 0.952941, 0.635294, 1)
 text = "level completed"
 horizontal_alignment = 1
 
-[node name="Spacer2" type="Panel" parent="HUD/LevelCompletedPanel/BonusLabelContainer"]
+[node name="Spacer2" type="Panel" parent="HUD/LevelCompletedPanel/BonusLabelContainer" unique_id=944755072]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_pm3ni")
 
-[node name="DiamondCollectedLabel" type="Label" parent="HUD/LevelCompletedPanel/BonusLabelContainer"]
+[node name="DiamondCollectedLabel" type="Label" parent="HUD/LevelCompletedPanel/BonusLabelContainer" unique_id=1914928476]
 layout_mode = 2
 theme = SubResource("Theme_yq6so")
 text = "diamond collected: 000"
 horizontal_alignment = 1
 
-[node name="Spacer3" type="Panel" parent="HUD/LevelCompletedPanel/BonusLabelContainer"]
+[node name="Spacer3" type="Panel" parent="HUD/LevelCompletedPanel/BonusLabelContainer" unique_id=1502958655]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_pm3ni")
 
-[node name="TimeBonusLabel" type="Label" parent="HUD/LevelCompletedPanel/BonusLabelContainer"]
+[node name="TimeBonusLabel" type="Label" parent="HUD/LevelCompletedPanel/BonusLabelContainer" unique_id=590064249]
 layout_mode = 2
 theme = SubResource("Theme_yq6so")
 text = "time bonus: 000000"
 horizontal_alignment = 1
 
-[node name="Spacer4" type="Panel" parent="HUD/LevelCompletedPanel/BonusLabelContainer"]
+[node name="Spacer4" type="Panel" parent="HUD/LevelCompletedPanel/BonusLabelContainer" unique_id=1426356496]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_pm3ni")
 
-[node name="PressFireLabel" type="Label" parent="HUD/LevelCompletedPanel/BonusLabelContainer"]
+[node name="PressFireLabel" type="Label" parent="HUD/LevelCompletedPanel/BonusLabelContainer" unique_id=657747104]
 layout_mode = 2
 theme = SubResource("Theme_yq6so")
 text = "press fire"
 horizontal_alignment = 1
 
-[node name="Overlay" type="CanvasLayer" parent="."]
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=418839938]
 visible = false
 
-[node name="Fade" type="ColorRect" parent="Overlay"]
+[node name="Fade" type="ColorRect" parent="Overlay" unique_id=901823448]
 top_level = true
 z_index = 3
 y_sort_enabled = true
@@ -517,10 +523,10 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Shader" type="CanvasLayer" parent="."]
+[node name="Shader" type="CanvasLayer" parent="." unique_id=477151039]
 visible = false
 
-[node name="CRT" type="ColorRect" parent="Shader"]
+[node name="CRT" type="ColorRect" parent="Shader" unique_id=450789325]
 material = SubResource("ShaderMaterial_trceg")
 offset_top = 3.0
 offset_right = 1279.0
