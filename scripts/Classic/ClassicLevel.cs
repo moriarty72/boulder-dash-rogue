@@ -4,7 +4,7 @@ using Godot;
 
 public class ClassicLevel : LevelGrid
 {
-    private int currentLevel = 0;
+    private int currentLevel = 17;
 
     private List<BaseGridObjectController> levelMapObjects = null;
     private LevelSettings currentLevelSettings;
@@ -85,6 +85,12 @@ public class ClassicLevel : LevelGrid
                 case 'B':
                     {
                         AddGridItem<EnemyButterfly, EnemySquareController>(PackedSceneManager.EnemyButterflyScene, ItemType.EnemyButterfly, new(x * Global.SPRITE_WIDTH, x * Global.SPRITE_HEIGHT), new(x, y));
+                        break;
+                    }
+
+                case 'A':
+                    {
+                        AddGridItem<Amoeba, AmoebaController>(PackedSceneManager.AmoebaScene, ItemType.Amoeba, new(x * Global.SPRITE_WIDTH, y * Global.SPRITE_HEIGHT), new(x, y));
                         break;
                     }
 
