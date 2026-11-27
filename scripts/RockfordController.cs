@@ -121,6 +121,12 @@ public partial class RockfordController : BaseGridObjectController
                         CollectKey(gridItem);
                         return true;
                     }
+
+                case ItemType.EnemyButterfly:
+                case ItemType.EnemySquare:
+                    {
+                        return false;
+                    }
             }
         }
         return true;

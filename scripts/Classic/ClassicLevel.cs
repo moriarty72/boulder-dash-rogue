@@ -4,16 +4,16 @@ using Godot;
 
 public class ClassicLevel : LevelGrid
 {
-    private int currentLevel = 17;
+    private int currentLevel = 1;
 
     private List<BaseGridObjectController> levelMapObjects = null;
     private LevelSettings currentLevelSettings;
     private Vector2I exitPosition;
     private bool exitUnlocked;
 
-    public ClassicLevel(int widthSize, int heightSize) : base(widthSize, heightSize)
+    public ClassicLevel(int startLevel, int widthSize, int heightSize) : base(widthSize, heightSize)
     {
-
+        currentLevel = startLevel;
     }
 
     public void Build()
@@ -27,8 +27,12 @@ public class ClassicLevel : LevelGrid
         {
             int index = y * WidthSize + x;
             char item = levelMap[index];
+            Vector2 itemPosition = new(x, y);
 
-            Console.Write(item);
+            Console.WriteLine("{0}, {1}", item, itemPosition);
+
+            if ((x == 19) && (y == 9))
+                Console.Write("debug break");
 
             switch (item)
             {
@@ -114,9 +118,9 @@ public class ClassicLevel : LevelGrid
 
         RockfordStatusBag.Initialize(currentLevelSettings, resetScore);
 
-        for (int x = 0; x < WidthSize; x++)
+        for (int y = 0; y < HeightSize; y++)
         {
-            for (int y = 0; y < HeightSize; y++)
+            for (int x = 0; x < WidthSize; x++)
             {
                 spawMapEntity(levelMap, x, y);
             }

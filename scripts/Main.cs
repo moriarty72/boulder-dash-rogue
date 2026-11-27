@@ -28,6 +28,12 @@ public partial class Main : Node
     public bool UseTestLevel = false;
 
     [Export]
+    public bool CheatMode = false;
+
+    [Export]
+    public int ClassicStartLevel = 0;
+
+    [Export]
     public double disableInputDelay = 1.0;
 
     [Export]
@@ -149,7 +155,7 @@ public partial class Main : Node
 
     private void InitiaizeClassic()
     {
-        classicLevel = new ClassicLevel(CLASSIC_LEVEL_WIDTH, CLASSIC_LEVEL_HEIGHT);
+        classicLevel = new ClassicLevel(ClassicStartLevel, CLASSIC_LEVEL_WIDTH, CLASSIC_LEVEL_HEIGHT);
         classicLevel.SetMainController(this);
         classicLevel.Build();
     }

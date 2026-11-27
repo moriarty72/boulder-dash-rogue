@@ -5,7 +5,7 @@ using System.Dynamic;
 
 public partial class FallingObjectController : BaseGridObjectController
 {
-    private const double FALL_SPEED = 0.15;
+    private const double FALL_SPEED = 0.21;
 
     public enum State
     {
@@ -59,7 +59,7 @@ public partial class FallingObjectController : BaseGridObjectController
                     if (gridItem.Type == ItemType.None)
                         return State.Fall;
                     else if (gridItem.Type == ItemType.Rockford)
-                        return State.RockfordCollision;
+                        return mainController.CheatMode ? State.Stand : State.RockfordCollision;
                     else if ((gridItem.Type == ItemType.EnemySquare) || (gridItem.Type == ItemType.EnemyButterfly))
                     {
                         gridItem.Dead();
@@ -153,7 +153,6 @@ public partial class FallingObjectController : BaseGridObjectController
         }
         return true;
     }
-
     public override void ProcessAndUpdate(double delta)
     {
         if (CurrentState == State.Dead)

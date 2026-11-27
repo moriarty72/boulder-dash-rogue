@@ -182,6 +182,9 @@ public class LevelGrid(int widthSize, int heightSize)
 
     private bool CheckEnemyRockfordCollision(Vector2I enemyPosition)
     {
+        if (mainController.CheatMode)
+            return false;
+
         Vector2I rockfordPosition = rockfordObject.GridPosition;
         if (((((enemyPosition.X + 1) == rockfordPosition.X) || ((enemyPosition.X - 1) == rockfordPosition.X)) && (enemyPosition.Y == rockfordPosition.Y)) ||
             ((((enemyPosition.Y + 1) == rockfordPosition.Y) || ((enemyPosition.Y - 1) == rockfordPosition.Y)) && (enemyPosition.X == rockfordPosition.X)))
@@ -208,6 +211,5 @@ public class LevelGrid(int widthSize, int heightSize)
             if (roomMapObjects.Count > 0)
                 roomMapObjects[i]?.ProcessAndUpdate(delta);
         }
-
     }
 }
