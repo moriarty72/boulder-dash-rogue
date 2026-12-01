@@ -360,11 +360,7 @@ public partial class Main : Node
 
                     StopAudio("MainTheme");
 
-                    if (UseTestLevel)
-                        InitTestLevel();
-                    else
-                        InitializeLevel();
-
+                    InitializeLevel();
                     UpdateHUD(delta);
 
                     PlayAudio("ExplosionAudio");

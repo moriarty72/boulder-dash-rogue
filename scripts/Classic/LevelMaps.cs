@@ -764,6 +764,31 @@ public static class LevelMaps
         """
     ];
 
+    private static string testMap = """
+        WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+        WX....q....................d..........PW
+        W......................................W
+        W......................................W
+        W......................................W
+        W......................................W
+        W......................................W
+        W......................................W
+        W......................................W
+        W......................................W
+        W......................................W
+        W......................................W
+        W......................................W
+        W......................................W
+        W......................................W
+        W......................................W
+        W......................................W
+        W......................................W
+        W......................................W
+        W......................................W
+        W......................................W
+        WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+        """;
+
     private static LevelSettings[] settings = [
         new () {amoebaGrowTime = 10, caveTime = 150, diamondExtraPoints = 15, diamondPoints = 10, diamondsNeeded = 12},
         new () {amoebaGrowTime = 10, caveTime = 150, diamondExtraPoints = 15, diamondPoints = 10, diamondsNeeded = 10},
@@ -790,6 +815,11 @@ public static class LevelMaps
     public static string GetLevelMap(int level)
     {
         return maps[level].Replace("\r", "").Replace("\n", "");
+    }
+
+    public static string GetTestLevelMap()
+    {
+        return testMap.Replace("\r", "").Replace("\n", "");
     }
 
     public static LevelSettings GetLevelSettings(int level)

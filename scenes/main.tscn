@@ -149,6 +149,7 @@ shader_parameter/blur = 0.15
 [node name="Main" type="Node2D" unique_id=1036322082]
 material = SubResource("CanvasItemMaterial_o5qli")
 script = ExtResource("1_o5qli")
+UseTestLevel = true
 CheatMode = true
 ClassicStartLevel = 6
 disableInputDelay = 0.15
