@@ -20,7 +20,8 @@ public partial class FallingObjectController : BaseGridObjectController
         PushedRight,
         GenericCollision,
         RockfordCollision,
-        EnemyCollision
+        EnemyCollision,
+        ButterflyCollision
     }
 
     public State CurrentState { get; set; } = State.Stand;
@@ -62,8 +63,9 @@ public partial class FallingObjectController : BaseGridObjectController
                         return mainController.CheatMode ? State.Stand : State.RockfordCollision;
                     else if ((gridItem.Type == ItemType.EnemySquare) || (gridItem.Type == ItemType.EnemyButterfly))
                     {
+                        ItemType enemyType = gridItem.Type; 
                         gridItem.Dead();
-                        return State.EnemyCollision;
+                        return enemyType == ItemType.EnemyButterfly ? State.ButterflyCollision : State.EnemyCollision;
                     }
                     else
                         return State.GenericCollision;
@@ -134,9 +136,10 @@ public partial class FallingObjectController : BaseGridObjectController
                 }
 
             case State.EnemyCollision:
+            case State.ButterflyCollision:
             case State.RockfordCollision:
                 {
-                    mainController.SpawnExplosion(GridPosition, CurrentState == State.RockfordCollision);
+                    mainController.SpawnExplosion(GridPosition, CurrentState == State.RockfordCollision, CurrentState == State.ButterflyCollision);
                     Dead();
 
                     return false;

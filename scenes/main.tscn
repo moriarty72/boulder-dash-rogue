@@ -85,11 +85,11 @@ animations = [{
 [sub_resource type="LabelSettings" id="LabelSettings_trceg"]
 font_size = 92
 
-[sub_resource type="Theme" id="Theme_yc10j"]
+[sub_resource type="Theme" id="Theme_gqmmt"]
 default_font = ExtResource("10_choun")
 default_font_size = 40
 
-[sub_resource type="Theme" id="Theme_gqmmt"]
+[sub_resource type="Theme" id="Theme_yc10j"]
 default_font = ExtResource("10_choun")
 default_font_size = 40
 
@@ -151,7 +151,6 @@ material = SubResource("CanvasItemMaterial_o5qli")
 script = ExtResource("1_o5qli")
 UseTestLevel = true
 CheatMode = true
-ClassicStartLevel = 6
 disableInputDelay = 0.15
 testLevelGridSize = Vector2i(40, 24)
 roomGridWidth = 10
@@ -261,16 +260,16 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="Dungeon" type="Label" parent="Title/StartMenu" unique_id=158366401]
-layout_mode = 2
-theme = SubResource("Theme_yc10j")
-text = "start dungeon"
-horizontal_alignment = 1
-
 [node name="Classic" type="Label" parent="Title/StartMenu" unique_id=602370821]
 layout_mode = 2
 theme = SubResource("Theme_gqmmt")
 text = "start classic"
+horizontal_alignment = 1
+
+[node name="Dungeon" type="Label" parent="Title/StartMenu" unique_id=158366401]
+layout_mode = 2
+theme = SubResource("Theme_yc10j")
+text = "start dungeon"
 horizontal_alignment = 1
 
 [node name="Credits" type="Label" parent="Title" unique_id=1964806184]

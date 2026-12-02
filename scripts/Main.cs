@@ -31,6 +31,9 @@ public partial class Main : Node
     public bool CheatMode = false;
 
     [Export]
+    public bool FreezeMode = false;
+
+    [Export]
     public int ClassicStartLevel = 0;
 
     [Export]
@@ -129,13 +132,14 @@ public partial class Main : Node
 
     private ChangeRoomContext changeRoomContext;
 
-    private GameMode currentGameMode = GameMode.gmDungeon;
+    private GameMode currentGameMode = GameMode.gmClassic;
 
     private const int CLASSIC_LEVEL_WIDTH = 40;
     private const int CLASSIC_LEVEL_HEIGHT = 22;
 
     public override void _Ready()
     {
+
     }
 
     private void InitTestLevel()
@@ -222,9 +226,9 @@ public partial class Main : Node
         GetNode<AudioStreamPlayer2D>("Game/Camera2D/" + audioName)?.Stop();
     }
 
-    public void SpawnExplosion(Vector2I position, bool isRockfordDead)
+    public void SpawnExplosion(Vector2I position, bool isRockfordDead, bool isButteflyDead)
     {
-        bool rockfordKilled = (currentGameMode == GameMode.gmClassic) ? classicLevel.SpawnExplosion(position) : dungeonRoom.SpawnExplosion(position);
+        bool rockfordKilled = (currentGameMode == GameMode.gmClassic) ? classicLevel.SpawnExplosion(position, isButteflyDead) : dungeonRoom.SpawnExplosion(position, isButteflyDead);
 
         if (isRockfordDead || rockfordKilled)
             gameState = GameState.gsRockfordDead;
@@ -323,7 +327,7 @@ public partial class Main : Node
 
                     Fade(0, 0.8, () => gameState = GameState.gsTitle);
 
-                    toggleStartModeMenu(false);
+                    toggleStartModeMenu(true);
 
                     PlayAudio("MainTheme");
                     break;
@@ -372,8 +376,11 @@ public partial class Main : Node
 
             case GameState.gsPlay:
                 {
-                    RockfordStatusBag.Update(delta);
-                    ProcessLevel(delta);
+                    if (!FreezeMode)
+                    {
+                        RockfordStatusBag.Update(delta);
+                        ProcessLevel(delta);
+                    }
                     UpdateHUD(delta);
 
                     break;

@@ -151,7 +151,7 @@ public class LevelGrid(int widthSize, int heightSize)
 
     #endregion
 
-    public bool SpawnExplosion(Vector2I position)
+    public bool SpawnExplosion(Vector2I position, bool isButteflyDead)
     {
         bool isRockfordKilled = false;
         for (int x = position.X - 1; x < position.X + 2; x++)
@@ -164,11 +164,18 @@ public class LevelGrid(int widthSize, int heightSize)
                 if (gridItem.Type != ItemType.MetalWall)
                 {
                     RemoveGridItem(new(x, y));
-                    BaseGridObjectController bgo = AddGridItem<Explosion, BaseGridObjectController>(PackedSceneManager.ExplosionScene, ItemType.Explosion, new(x * Global.SPRITE_WIDTH, y * Global.SPRITE_HEIGHT), new(x, y));
-                    (bgo.NodeObject as Explosion).AnimationEnd += () =>
+                    if (isButteflyDead)
                     {
-                        RemoveGridObject(bgo);
-                    };
+                        BaseGridObjectController bgo = AddGridItem<Diamond, FallingObjectController>(PackedSceneManager.DiamondScene, ItemType.Diamond, new(x * Global.SPRITE_WIDTH, y * Global.SPRITE_HEIGHT), new(x, y));
+                    }
+                    else
+                    {
+                        BaseGridObjectController bgo = AddGridItem<Explosion, BaseGridObjectController>(PackedSceneManager.ExplosionScene, ItemType.Explosion, new(x * Global.SPRITE_WIDTH, y * Global.SPRITE_HEIGHT), new(x, y));
+                        (bgo.NodeObject as Explosion).AnimationEnd += () =>
+                        {
+                            RemoveGridObject(bgo);
+                        };
+                    }
                 }
             }
         }
@@ -202,7 +209,7 @@ public class LevelGrid(int widthSize, int heightSize)
             if (collisionEnemy != null)
             {
                 collisionEnemy.Dead();
-                mainController.SpawnExplosion(collisionEnemy.GridPosition, true);
+                mainController.SpawnExplosion(collisionEnemy.GridPosition, true, false);
             }
         }
 

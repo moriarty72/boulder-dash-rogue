@@ -50,7 +50,7 @@ public class BaseGridObjectController
         currentPackedScene = packedScene;
 
         NodeObject = packedScene.Instantiate<T>();
-        NodeObject.GlobalPosition = worldPosition;
+        NodeObject.GlobalPosition = new(GridPosition.X * 64, GridPosition.Y * 64);
 
         mainController.AddChild(NodeObject);
     }
