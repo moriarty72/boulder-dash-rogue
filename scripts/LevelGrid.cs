@@ -164,18 +164,13 @@ public class LevelGrid(int widthSize, int heightSize)
                 if (gridItem.Type != ItemType.MetalWall)
                 {
                     RemoveGridItem(new(x, y));
-                    if (isButteflyDead)
+                    BaseGridObjectController bgo = AddGridItem<Explosion, BaseGridObjectController>(PackedSceneManager.ExplosionScene, ItemType.Explosion, new(x * Global.SPRITE_WIDTH, y * Global.SPRITE_HEIGHT), new(x, y));
+                    (bgo.NodeObject as Explosion).AnimationEnd += () =>
                     {
-                        BaseGridObjectController bgo = AddGridItem<Diamond, FallingObjectController>(PackedSceneManager.DiamondScene, ItemType.Diamond, new(x * Global.SPRITE_WIDTH, y * Global.SPRITE_HEIGHT), new(x, y));
-                    }
-                    else
-                    {
-                        BaseGridObjectController bgo = AddGridItem<Explosion, BaseGridObjectController>(PackedSceneManager.ExplosionScene, ItemType.Explosion, new(x * Global.SPRITE_WIDTH, y * Global.SPRITE_HEIGHT), new(x, y));
-                        (bgo.NodeObject as Explosion).AnimationEnd += () =>
-                        {
-                            RemoveGridObject(bgo);
-                        };
-                    }
+                        RemoveGridObject(bgo);
+                        if (isButteflyDead)
+                            AddGridItem<Diamond, FallingObjectController>(PackedSceneManager.DiamondScene, ItemType.Diamond, new(bgo.GridPosition.X * Global.SPRITE_WIDTH, bgo.GridPosition.Y * Global.SPRITE_HEIGHT), new(bgo.GridPosition.X, bgo.GridPosition.Y));
+                    };
                 }
             }
         }
