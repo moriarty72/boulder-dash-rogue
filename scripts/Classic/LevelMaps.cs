@@ -789,6 +789,8 @@ public static class LevelMaps
         WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
         """;
 
+    private static LevelSettings testLevelSettings = new() { amoebaGrowTime = 10, caveTime = 10, diamondExtraPoints = 15, diamondPoints = 10, diamondsNeeded = 12 };
+
     private static LevelSettings[] settings = [
         new () {amoebaGrowTime = 10, caveTime = 150, diamondExtraPoints = 15, diamondPoints = 10, diamondsNeeded = 12},
         new () {amoebaGrowTime = 10, caveTime = 150, diamondExtraPoints = 15, diamondPoints = 10, diamondsNeeded = 10},
@@ -825,6 +827,11 @@ public static class LevelMaps
     public static LevelSettings GetLevelSettings(int level)
     {
         return settings[level];
+    }
+
+    public static LevelSettings GetTestLevelSettings()
+    {
+        return testLevelSettings;
     }
 
     public static LevelSettings GenerateSettings(Random rnd)

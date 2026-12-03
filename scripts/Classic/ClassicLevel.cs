@@ -111,7 +111,7 @@ public class ClassicLevel : LevelGrid
         InitilizeLevelGrid();
 
         string levelMap = mainController.UseTestLevel ? LevelMaps.GetTestLevelMap() : LevelMaps.GetLevelMap(level);
-        currentLevelSettings = LevelMaps.GetLevelSettings(level);
+        currentLevelSettings = mainController.UseTestLevel ? LevelMaps.GetTestLevelSettings() : LevelMaps.GetLevelSettings(level);
         levelMapObjects = new List<BaseGridObjectController>(WidthSize * HeightSize);
 
         exitUnlocked = false;

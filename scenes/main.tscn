@@ -151,6 +151,7 @@ material = SubResource("CanvasItemMaterial_o5qli")
 script = ExtResource("1_o5qli")
 UseTestLevel = true
 CheatMode = true
+ClassicStartLevel = 8
 disableInputDelay = 0.15
 testLevelGridSize = Vector2i(40, 24)
 roomGridWidth = 10
@@ -233,7 +234,7 @@ autoplay = "default"
 frame = 5
 frame_progress = 0.0143074
 
-[node name="Text" type="Label" parent="Title" unique_id=2039427412]
+[node name="GameTitle" type="Label" parent="Title" unique_id=2039427412]
 anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
@@ -306,6 +307,21 @@ horizontal_alignment = 1
 [node name="HUD" type="CanvasLayer" parent="." unique_id=467209185]
 visible = false
 script = ExtResource("10_ya4ey")
+
+[node name="TimeoutLabel" type="Label" parent="HUD" unique_id=1336258722]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -51.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("10_choun")
+theme_override_font_sizes/font_size = 128
+text = "TIME OVER"
+horizontal_alignment = 1
 
 [node name="GameOverLabel" type="Label" parent="HUD" unique_id=1868578977]
 anchors_preset = 14

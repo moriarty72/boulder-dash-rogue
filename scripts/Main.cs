@@ -73,6 +73,7 @@ public partial class Main : Node
         gsPlay,
         gsChangeRoom,
         gsRockfordDead,
+        gsTimeout,
         gsGameOver,
         gsGameOverPressFire,
         gsLevelDone,
@@ -173,9 +174,12 @@ public partial class Main : Node
             GetNode<Label>("HUD/GameOverLabel").Visible = true;
         else if (gameState == GameState.gsGameOverPressFire)
             GetNode<Label>("HUD/GameOverPressFireLabel").Visible = true;
+        else if (gameState == GameState.gsTimeout)
+            GetNode<Label>("HUD/TimeoutLabel").Visible = true;
         else
         {
             GetNode<Label>("HUD/GameOverLabel").Visible = false;
+            GetNode<Label>("HUD/TimeoutLabel").Visible = false;
             GetNode<Label>("HUD/GameOverPressFireLabel").Visible = false;
         }
     }
@@ -383,6 +387,21 @@ public partial class Main : Node
                     }
                     UpdateHUD(delta);
 
+                    // check if time is gone...
+                    if (RockfordStatusBag.TimeLeft <= 0)
+                        gameState = GameState.gsTimeout;
+
+                    break;
+                }
+
+            case GameState.gsTimeout:
+                {
+                    gameOverTimer ??= new Timer(0.5);
+
+                    if (gameOverTimer.IsElapsed(delta))
+                        gameState = GameState.gsGameOverPressFire;
+
+                    UpdateHUD(delta);
                     break;
                 }
 
